@@ -109,10 +109,10 @@ export default function SubmitForm(){
                     justifyContent:'left',width:"600px",height:"400px",padding:"20px",
                     gap:"15px"
                 }}> 
-                    <div style={{width:"fit-content",display:"flex",flexDirection:"row",gap:"10px"}}>
+                    {/* <div style={{width:"fit-content",display:"flex",flexDirection:"row",gap:"10px"}}>
                      <Label_txt weight={"medium"} style={{fontFamily:"sans-serif",fontSize:"15px",color:"gray"}}>Upload</Label_txt>
                     <input type="file"  onChange={file_change} multiple style={{width:"fit-content",flexWrap:"wrap"}}></input>
-                    </div>
+                    </div> */}
                    
                    
                     <div style={{display:"flex",flexDirection:"row",

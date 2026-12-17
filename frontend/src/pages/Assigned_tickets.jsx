@@ -37,15 +37,15 @@ export default function Assigned_tickets(){
         const fetched=dat.data.data.map((val)=>Object.values(val));
         console.log(fetched)
         setdata(fetched)
-        if(dat.status==200){
-           const img=await connect.get("/image_download?type=assigned",{
-            responseType:"blob"
-        });
-           const objectUrl = URL.createObjectURL(img?.data);
-           console.log("image fetched is ")
-           console.log(objectUrl)
-           setimage(objectUrl);
-        }
+        // if(dat.status==200){
+        //    const img=await connect.get("/image_download?type=assigned",{
+        //     responseType:"blob"
+        // });
+        //    const objectUrl = URL.createObjectURL(img?.data);
+        //    console.log("image fetched is ")
+        //    console.log(objectUrl)
+        //    setimage(objectUrl);
+        // }
     }
     useEffect(()=>{
         f();

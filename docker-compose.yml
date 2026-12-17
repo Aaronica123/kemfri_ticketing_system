@@ -3,15 +3,6 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-      args:
-       - endPoint=${endPoint}
-       - port=${port}
-       - accessKey=${accessKey}
-       - secretKey=${secretKey}
-       - path=${path}
-       - frontendurl=${frontendurl}
-       - api_key=${api_key}
-       - url=${url}
     expose:
       - "3001"
     ports:

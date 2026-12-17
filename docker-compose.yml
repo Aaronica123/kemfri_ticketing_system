@@ -6,47 +6,47 @@ services:
     expose:
       - "3001"
     ports:
-      - "3001:3001"
+      - "3010:3001"
     container_name: backend_container
     networks:
       - kemfrinetwork
     env_file:
       - .env
 
-  minio-container:
-    build: 
-      context: .
-      dockerfile: Dockerfile
-    expose:
-      - "9000"
-      - "9001"
-    ports:
-      - "9000:9000"
-      - "9001:9001"
-    env_file:
-      - .env.minio
-    container_name: minio-container
-    networks:
-      - kemfrinetwork
+  # minio-container:
+  #   build: 
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   expose:
+  #     - "9000"
+  #     - "9001"
+  #   ports:
+  #     - "9008:9000"
+  #     - "9009:9001"
+  #   env_file:
+  #     - .env.minio
+  #   container_name: minio-container
+  #   networks:
+  #     - kemfrinetwork
   
-  rabbit_container:
-    image: aaronica123/rabbit:latest
-    expose:
-      - "5672"
-    ports:
-      - "5672:5672"
-    container_name: rabbit_container
-    networks:
-      - kemfrinetwork
-  redis_container:
-    image: aaronica123/redis_stable:2026-08-24_09-49-24
-    expose:
-      - "6379"
-    ports:
-      - "6379:6379"
-    container_name: redis_container
-    networks:
-      - kemfrinetwork
+  # rabbit_container:
+  #   image: aaronica123/rabbit:latest
+  #   expose:
+  #     - "5672"
+  #   ports:
+  #     - "5672:5672"
+  #   container_name: rabbit_container
+  #   networks:
+  #     - kemfrinetwork
+  # redis_container:
+  #   image: aaronica123/redis_stable:2026-08-24_09-49-24
+  #   expose:
+  #     - "6379"
+  #   ports:
+  #     - "6379:6379"
+  #   container_name: redis_container
+  #   networks:
+  #     - kemfrinetwork
   flask_container:
     build:
       context: ./flask_app
@@ -67,7 +67,7 @@ services:
         - VITE_API_KEY=${VITE_API_KEY}
         - VITE_BACKEND_URL=${VITE_BACKEND_URL}
     ports:
-      - "80:80"
+      - "8006:80"
     expose:
       - "80"
     container_name: nginx_container

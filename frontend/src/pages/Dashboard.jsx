@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { Spinner } from "@radix-ui/themes";
 import { Heading } from "@radix-ui/themes";
 import { Text } from "@radix-ui/themes";
-import { Child_text1 } from "../../reusable/text";
+import { Child_text1, Child_text2 } from "../../reusable/text";
 import { supabase } from "../auth/supabase.js";
 import { Check_auth } from "../auth/new_auth.jsx";
 import { useMediaQuery } from "react-responsive";
@@ -218,8 +218,8 @@ export default function Dashboard(){
                         flexWrap:min?"wrap":"",gap:"3px",width:"100%",height:"fit-content",alignItems:"flex-end"
                     }}>
                         {/* <Text weight={"light"} size={"3"} style={{fontFamily:"Inter",color:"#60798D"}}>Total Tickets</Text> */}
-                        <Child_text1>Total Tickets</Child_text1>
-                        {/* <Main_Text>Total Tickets</Main_Text> */}
+                        <Child_text1>Total</Child_text1>
+                        {/* <Main_Text>Total</Main_Text> */}
                         <Text weight={"medium"} size={"8"} style={{fontFamily:"Inter"}}>{db.total}</Text>
                     </div>
                     
@@ -236,7 +236,8 @@ export default function Dashboard(){
                      <div style={{display:"flex",flexDirection:"column",justifyContent:'center',
                         flexWrap:min?"wrap":"",gap:"3px",width:"100%",height:"fit-content",alignItems:"flex-end"
                     }}>
-                        <Child_text1>Pending Tickets</Child_text1>
+                        
+                        <Child_text1>Pending</Child_text1>
                         <Text weight={"medium"} size={"8"} style={{fontFamily:"Inter"}}>{db.pending}</Text>
                     </div>
                     
@@ -252,7 +253,7 @@ export default function Dashboard(){
                      <div style={{display:"flex",flexDirection:"column",justifyContent:'center',
                         flexWrap:min?"wrap":"",gap:"3px",width:"100%",height:"fit-content",alignItems:"flex-end"
                     }}>
-                        <Child_text1>Resolved Tickets</Child_text1>
+                        <Child_text1>Resolved</Child_text1>
                         <Text weight={"medium"} size={"8"} style={{fontFamily:"Inter"}}>{db.resolved}</Text>
                     </div>
                     
@@ -268,7 +269,7 @@ export default function Dashboard(){
                     <div style={{display:"flex",flexDirection:"column",justifyContent:'center',
                         flexWrap:min?"wrap":"",gap:"3px",width:"100%",height:"fit-content",alignItems:"flex-end"
                     }}>
-                        <Child_text1>Underway Tickets</Child_text1>
+                        <Child_text1>Underway</Child_text1>
                         <Text weight={"medium"} size={"8"} style={{fontFamily:"Inter"}}>{db.underway}</Text>
                     </div>
                     
@@ -284,7 +285,7 @@ export default function Dashboard(){
                     <div style={{display:"flex",flexDirection:"column",justifyContent:'center',
                         flexWrap:min?"wrap":"",gap:"3px",width:"100%",height:"fit-content",alignItems:"flex-end"
                     }}>
-                        <Child_text1>Assigned Tickets</Child_text1>
+                        <Child_text1>Assigned</Child_text1>
                         <Text weight={"medium"} size={"8"} style={{fontFamily:"Inter"}}>{db.assigned}</Text>
                     </div>
                     
@@ -300,7 +301,7 @@ export default function Dashboard(){
                     <div style={{display:"flex",flexDirection:"column",justifyContent:'center',
                         flexWrap:min?"wrap":"",gap:"3px",width:"100%",height:"fit-content",alignItems:"flex-end"
                     }}>
-                        <Child_text1>Escalated Tickets</Child_text1>
+                        <Child_text1>Escalated</Child_text1>
                         <Text weight={"medium"} size={"8"} style={{fontFamily:"Inter"}}>{db.escalated}</Text>
                     </div>
                     

@@ -61,19 +61,19 @@ export default async function Fetch_admin_tickets(req,res){
     console.log(range);
     console.log(offset)
     if(arr[0]>0&&arr[1]>0){
-       const da=await client.schema("usecase_kemfri").from("tickets").select("*").in("ticket_type",arr1[0]).in("ticket_state",arr1[1]).range(range,offset).order("created",{ascending:false});
+       const da=await client.schema("usecase_kemfri").from("tickets").select("ticket_id,ticket_type,description,ticket_state,urgency,team,branch,staff_id,user_id,created,resolved").in("ticket_type",arr1[0]).in("ticket_state",arr1[1]).range(range,offset).order("created",{ascending:false});
        data=da.data;
        console.log("1")
        console.log(data);
     }
     else if(arr[0]>0&&arr[1]<=0){
-        const da= await client.schema("usecase_kemfri").from("tickets").select("*").in("ticket_type",arr1[0]).range(range,offset).order("created",{ascending:false});
+        const da= await client.schema("usecase_kemfri").from("tickets").select("ticket_id,ticket_type,description,ticket_state,urgency,team,branch,staff_id,user_id,created,resolved").in("ticket_type",arr1[0]).range(range,offset).order("created",{ascending:false});
         data=da.data;
         console.log("2")
         console.log(data);
 
     } else if(arr[0]<=0&&arr[1]>0){
-        const da= await client.schema("usecase_kemfri").from("tickets").select("*").in("ticket_state",arr1[1]).range(range,offset).order("created",{ascending:false});
+        const da= await client.schema("usecase_kemfri").from("tickets").select("ticket_id,ticket_type,description,ticket_state,urgency,team,branch,staff_id,user_id,created,resolved").in("ticket_state",arr1[1]).range(range,offset).order("created",{ascending:false});
         data=da.data;
         console.log("3")
         // console.log(da.data);
@@ -81,7 +81,7 @@ export default async function Fetch_admin_tickets(req,res){
           console.log(data);
     }
     else{
-        const da= await client.schema("usecase_kemfri").from("tickets").select("*").range(range,offset).order("created",{ascending:false});
+        const da= await client.schema("usecase_kemfri").from("tickets").select("ticket_id,ticket_type,description,ticket_state,urgency,team,branch,staff_id,user_id,created,resolved").range(range,offset).order("created",{ascending:false});
         data=da.data;
         console.log("4")
         console.log(data);

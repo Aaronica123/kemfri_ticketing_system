@@ -10,6 +10,7 @@ import { Toaster } from "sonner"
 import "./App.css"
 import "./index.css"
 import { Suspense,lazy } from "react";
+import Fetch_admin_tickets from "./pages/admin/fetch_tickets";
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Underway_tickets=lazy(() => import('./pages/Underway'));
 const Register=lazy(() => import('./pages/Register'));
@@ -32,6 +33,7 @@ function App() {
       <Router>
         
           <Routes>
+            <Route path="/admin_fetch" element={<Fetch_admin_tickets/>}/>
             <Route path="/register" element={
               <Suspense fallback={<div><Spinner size={"3"} style={{fontSize:"500px"}}></Spinner></div>}>
          

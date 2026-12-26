@@ -1,9 +1,12 @@
-import { Badge, Button, Text, TextField } from "@radix-ui/themes"
-import { useState } from "react"
+import { connect } from "@/axios/axios"
+import { Badge, Button, Table, Text, TextField } from "@radix-ui/themes"
+import { useEffect, useState } from "react"
 
 export default function Fetch_admin_tickets(){
     const [act1,setact1]=useState({active:false})
      const [act2,setact2]=useState({active:false})
+     const [dis,setdis]=useState([])
+     const [values,setvalues]=useState({index:0,pages:0})
     const[type,settype]=useState({software:"",hardware:"",networking:""})
     const[state,setstate]=useState({resolved:"",pending:"",assigned:"",escalated:"",underway:""})
     const type_change=(e)=>{
@@ -26,21 +29,53 @@ export default function Fetch_admin_tickets(){
 
     } 
     const state_change=(e)=>{
-        const{name,value}=e.target;
-        setstate((data)=>(
-            {
+       console.log(e);
+        if(state[e]==""){
+            console.log(1)
+            setstate((data)=>({
                 ...data,
-                [name]:value
-            }
-        ))
+                [e]:e
+            }))
+        }else{
+            console.log(2)
+             setstate((data)=>({
+                ...data,
+                [e]:""
+            }))
+        }
+        console.log(state)
     }
+    const fetch=async()=>{
+        const type1=Object.values(type);
+        const state1=Object.values(state);
+        const data=await connect.post("admin_fetch",{
+            index:values.index,
+            filter:[type1,state1]
+        })
+        if(data.status==200){
+            alert("fetched");
+            const fetched=data.data.data.map((v)=>Object.values(v));
+            setdis(fetched);
+            setvalues({index:data.data.index,pages:data.data.pages})
+        }
+    }
+    useEffect(()=>{
+        fetch();
+    },[])
     return(
         <>
-        <div style={{display:"flex",flexDirection:"row",width:"100%",height:"fit-content",gap:"10px"}}>
+        <div style={{display:"flex",flexDirection:"row"}}>
+        <div style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content",gap:"10px"}}>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content",zIndex:1, background:"#FFFFFF"}}>
                     <Badge size={"2"} variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content"}}  onClick={()=>{setact1({active:!act1.active})}}
                         >Fetch</Badge>
                 </div>
+                <div style={{
+    display:"grid",
+    gridTemplateColumns:act1.active?"1fr":"0fr",
+    transition:"grid-template-columns 300ms ease-in-out"
+}}>
+                 <div style={{overflow:"hidden"}}>
                 <div style={{display:"flex",flexDirection:"row",
                 zIndex:0,
                     width:"fit-content",
@@ -63,14 +98,21 @@ export default function Fetch_admin_tickets(){
                 </div>
                 </div>
                 
-                
-                
                 </div>
-                <div style={{display:"flex",flexDirection:"row",width:"100%",height:"fit-content",gap:"10px"}}>
+                </div>
+                </div>
+                
+                <div style={{overflow:"hidden"}}>
+                <div style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content",gap:"10px"}}>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content",zIndex:1, background:"#FFFFFF"}}>
                     <Badge size={"2"} variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content"}}  onClick={()=>{setact2({active:!act2.active})}}
                         >Fetch</Badge>
                 </div>
+                 <div style={{
+    display:"grid",
+    gridTemplateColumns:act2.active?"1fr":"0fr",
+    transition:"grid-template-columns 300ms ease-in-out"
+}}>
                 <div style={{display:"flex",flexDirection:"row",
                 zIndex:0,
                     width:"fit-content",
@@ -94,9 +136,11 @@ export default function Fetch_admin_tickets(){
                 </div>
                 
                 
-                
                 </div>
-        <p onClick={()=>{setact1({active:!act1.active})}}>Type</p>
+                </div>
+                </div>
+                </div>
+        {/* <p onClick={()=>{setact1({active:!act1.active})}}>Type</p>
         <div style={{
             display:"flex",flexDirection:'row',
             width:"fit-content",
@@ -106,14 +150,158 @@ export default function Fetch_admin_tickets(){
         <Text onClick={()=>type_change("hardware")}
         >James</Text>
         <p>Volume 2</p>
-        </div>
-         <p onClick={()=>{setact2({active:!act2.active})}}>State</p>
+        </div> */}
+      <div style={{
+    height:"100%",width:"100%",display:"flex",flexDirection:"column",overflow:"hidden",
+    background:"#FFFFFF",border:"1px solid #D9E5F3",borderRadius:"10px"}}>
+
+    <Table.Root style={{flex:1,minHeight:0,display:"flex",flexDirection:"column"
+        
+
+    }}>
+                {/* <Table.Root style={{
+                    position:"relative",height:"100%",display:"flex",width:"100%",
+                    flexDirection:"column",overflow:"hidden"
+                    ,background:"#FFFFFF",border:"1px solid #D9E5F3",borderRadius:"10px"}}>
+                     */}
+                        <Table.Row style={{width:"100%",background:"#F5F8FC"}}>
+                              <Table.Cell>
+                             </Table.Cell>
+                            <Table.Cell >
+                                <Text weight={"medium"} style={{fontFamily:"Inter",color:"#62758D"}}>Ticket ID</Text>
+                            </Table.Cell>
+
+                             <Table.Cell>
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Category</Text>
+                            </Table.Cell>
+                                
+                             {/* <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#0e4282"}}>ID</Text>
+                            </Table.Cell>   */}
+                             <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Desciption</Text>
+                            </Table.Cell>   
+                            <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>State</Text>
+                            </Table.Cell> 
+                            <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Urgency</Text>
+                            </Table.Cell> 
+                                                        <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Team</Text>
+                            </Table.Cell> 
+                                                        <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Branch</Text>
+                            </Table.Cell> 
+                                                        <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Staff Id</Text>
+                            </Table.Cell> 
+                                                        <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>User Id</Text>
+                            </Table.Cell> 
+                            <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Created</Text>
+                            </Table.Cell> 
+                            <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Resolved</Text>
+                            </Table.Cell> 
+                            
+                        </Table.Row>
+                  
+                    <Table.Body 
+                    style={{
+    position: "relative",       // anchor for the absolute footer
+    flex: 1,
+    overflowY: "auto",
+    minHeight: 0,
+    paddingBottom: "40px",      // reserve space for the pinned footer
+  }}>
+                        {dis.map((item,index)=>(
+                            
+                            
+                            <Table.Row  key={index} className="row">
+                                <Table.Cell>
+                                     <Text weight={"medium"} size={"2"} style={{color:"#62758D",fontFamily:"Inter"}}>
+                                    {index+1}
+                                    </Text>
+                                </Table.Cell>
+                                <Table.Cell>
+                             <Text weight={"bold"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {item?.[0]}      
+                                    </Text>
+                            </Table.Cell>
+                            
+                            <Table.Cell>
+                             <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {item?.[1]}      
+                                    </Text>
+                            </Table.Cell>
+
+                            <Table.Cell>
+                             <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {String(item?.[2]).slice(0,50)}...      
+                                    </Text>
+                            </Table.Cell>
+                            
+                                <Table.Cell>
+                                 <Badge color={item?.[3]=="assigned"?"yellow":item?.[3]=="pending"?"red":"green"}>{item?.[3]}</Badge>
+
+                                    
+                                 </Table.Cell>   
+                            <Table.Cell>
+                             <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {item?.[4]}      
+                                    </Text>
+                            </Table.Cell>
+                            <Table.Cell>
+                             <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {item?.[5]}      
+                                    </Text>
+                            </Table.Cell>
+                            <Table.Cell>
+                             <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {item?.[6]}      
+                                    </Text>
+                            </Table.Cell>
+                            <Table.Cell>
+                             <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {item?.[7]}      
+                                    </Text>
+                            </Table.Cell>
+                            <Table.Cell>
+                             <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {item?.[8]}      
+                                    </Text>
+                            </Table.Cell>
+                            <Table.Cell>
+                             <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {new Date(item?.[9]).toLocaleDateString("us",{dateStyle:"full"})}      
+                                    </Text>
+                            </Table.Cell>
+                             <Table.Cell>
+                             <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {item?.[10]==null||item?.[10]==""?"not resolved":new Date(item?.[10]).toLocaleDateString("us",{dateStyle:"full"})}      
+                                    </Text>
+                            </Table.Cell>
+                             </Table.Row>
+                             ))}
+                        
+                        </Table.Body>
+                    
+
+                </Table.Root>
+                <div style={{padding:"12px",borderTop:"1px solid #D9E5F3",background:"#FFFFFF"}}>
+        <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+{values.index} of {values.pages} page
+        </Text>
+    </div>
+            </div>
         
         </>
     )
 }
 
-// return (
+//return (
 //         <>
 //         {/* <Button onClick={ft}>Click</Button> */}
 //         <div style={{width:"100%",height:"100%",display:"flex",

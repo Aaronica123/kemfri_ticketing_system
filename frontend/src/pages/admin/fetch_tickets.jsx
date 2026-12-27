@@ -1,10 +1,12 @@
 import { connect } from "@/axios/axios"
 import { Badge, Button, Table, Text, TextField } from "@radix-ui/themes"
 import { useEffect, useState } from "react"
+import Reassign_admin_tickets from "./reassign_tickets"
 
 export default function Fetch_admin_tickets(){
     const [act1,setact1]=useState({active:false})
      const [act2,setact2]=useState({active:false})
+     const[st,setst]=useState(false);
      const [dis,setdis]=useState([])
      const [values,setvalues]=useState({index:0,pages:0})
     const[type,settype]=useState({software:"",hardware:"",networking:""})
@@ -59,12 +61,25 @@ export default function Fetch_admin_tickets(){
             setvalues({index:data.data.index,pages:data.data.pages})
         }
     }
+    const rend=()=>{
+       setst(!st);
+    }
     useEffect(()=>{
         fetch();
     },[])
     return(
         <>
+
         <div style={{display:"flex",flexDirection:"row"}}>
+            <button type="button" style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content"}} onClick={rend}>
+                Click
+            </button>
+         
+         {st&&
+        
+            <Reassign_admin_tickets click={()=>setst(false)}/>
+           }
+            
         <div style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content",gap:"10px"}}>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content",zIndex:1, background:"#FFFFFF"}}>
                     <Badge size={"2"} variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content"}}  onClick={()=>{setact1({active:!act1.active})}}
@@ -301,6 +316,11 @@ export default function Fetch_admin_tickets(){
                               {item?.[10]==null||item?.[10]==""?"not resolved":new Date(item?.[10]).toLocaleDateString("us",{dateStyle:"full"})}      
                                     </Text>
                             </Table.Cell>
+                            <Table.Cell >
+                             <button type="button" onClick={rend}>
+                             Actions</button>
+                            </Table.Cell>
+                            
                              </Table.Row>
                              ))}
                         

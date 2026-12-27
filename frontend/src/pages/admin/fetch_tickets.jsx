@@ -68,7 +68,7 @@ export default function Fetch_admin_tickets(){
         <div style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content",gap:"10px"}}>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content",zIndex:1, background:"#FFFFFF"}}>
                     <Badge size={"2"} variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content"}}  onClick={()=>{setact1({active:!act1.active})}}
-                        >Fetch</Badge>
+                        >Category</Badge>
                 </div>
                 <div style={{
     display:"grid",
@@ -105,8 +105,8 @@ export default function Fetch_admin_tickets(){
                 <div style={{overflow:"hidden"}}>
                 <div style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content",gap:"10px"}}>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content",zIndex:1, background:"#FFFFFF"}}>
-                    <Badge size={"2"} variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content"}}  onClick={()=>{setact2({active:!act2.active})}}
-                        >Fetch</Badge>
+                    <Badge size={"2"} color="green" variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content"}}  onClick={()=>{setact2({active:!act2.active})}}
+                        >Urgency</Badge>
                 </div>
                  <div style={{
     display:"grid",
@@ -121,17 +121,35 @@ export default function Fetch_admin_tickets(){
             gap:"10px"
                 }}>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
-                     <Badge type="button" style={{color:type.hardware?"#FFFFFF":"#62758D",borderRadius:"5px",cursor:"pointer",width:"100px",justifyContent:"center", border:act2.active?"dashed 1px black":"none",padding:"3px",background:type.hardware&&act2.active?"#2362DF":"none"}} onClick={()=>type_change("hardware")}>Hardware</Badge>
+                     <Badge type="button" style={{color:state.assigned?"#FFFFFF":"#62758D",borderRadius:"5px"
+                     ,cursor:"pointer",width:"100px",justifyContent:"center", 
+                        border:act2.active?"dashed 1px black":"none",padding:"3px",
+                        background:state.assigned&&act2.active?"#2362DF":"none"}} onClick={()=>state_change("assigned")}>Assigned</Badge>
                     
                 </div>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
-                     <Badge type="Badge"  style={{color:type.software?"#FFFFFF":"#62758D",borderRadius:"5px",cursor:"pointer",width:"100px",justifyContent:"center", border:act2.active?"dashed 1px black":"none",padding:"3px",background:type.software&&act2.active?"#2362DF":"none"}} onClick={()=>type_change("software")}>Software</Badge>
+                     <Badge type="Badge"  style={{color:state.escalated?"#FFFFFF":"#62758D",
+                        borderRadius:"5px",cursor:"pointer",width:"100px",
+                        justifyContent:"center", border:act2.active?"dashed 1px black":"none",
+                        padding:"3px",background:state.escalated&&act2.active?"#2362DF":"none"}} onClick={()=>state_change("escalated")}>Escalated</Badge>
                 </div>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
-                     <Badge type="Badge" style={{color:type.networking?"#FFFFFF":"#62758D",borderRadius:"5px",
+                     <Badge type="Badge" style={{color:state.pending?"#FFFFFF":"#62758D",borderRadius:"5px",
                         cursor:"pointer",width:"100px",justifyContent:"center",
                         border:act2.active?"dashed 1px black":"none"
-                        ,padding:"3px",background:type.networking&&act2.active?"#2362DF":"none"}} onClick={()=>type_change("networking")}>Networking</Badge>
+                        ,padding:"3px",background:state.pending&&act2.active?"#2362DF":"none"}} onClick={()=>state_change("pending")}>Pending</Badge>
+                </div>
+                <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
+                     <Badge type="Badge" style={{color:state.resolved?"#FFFFFF":"#62758D",borderRadius:"5px",
+                        cursor:"pointer",width:"100px",justifyContent:"center",
+                        border:act2.active?"dashed 1px black":"none"
+                        ,padding:"3px",background:state.resolved&&act2.active?"#2362DF":"none"}} onClick={()=>state_change("resolved")}>Resolved</Badge>
+                </div>
+                <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
+                     <Badge type="Badge" style={{color:state.underway?"#FFFFFF":"#62758D",borderRadius:"5px",
+                        cursor:"pointer",width:"100px",justifyContent:"center",
+                        border:act2.active?"dashed 1px black":"none"
+                        ,padding:"3px",background:state.underway&&act2.active?"#2362DF":"none"}} onClick={()=>state_change("underway")}>Underway</Badge>
                 </div>
                 </div>
                 

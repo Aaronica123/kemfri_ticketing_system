@@ -33,7 +33,13 @@ function App() {
       <Router>
         
           <Routes>
-            <Route path="/admin_fetch" element={<Fetch_admin_tickets/>}/>
+            <Route path="/admin_fetch" element={
+              <Auth>
+              <Nav_bar>
+              <Fetch_admin_tickets/>
+              </Nav_bar>
+              </Auth>
+              }/>
             <Route path="/register" element={
               <Suspense fallback={<div><Spinner size={"3"} style={{fontSize:"500px"}}></Spinner></div>}>
          

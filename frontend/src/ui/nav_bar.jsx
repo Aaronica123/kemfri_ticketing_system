@@ -159,6 +159,16 @@ return(<>
                         User Tickets
                         </Text>
                     </button>
+                      <button
+                    onClick={go("/admin_fetch")}
+                    
+                    style={{cursor:"pointer",borderRadius:"5px",background:isActive("/admin_fetch")?"#254B85":"",border:isActive("/admin_fetch")?"none":"none",width:"100%",padding:"5px",display:"flex"
+                        ,flexDirection:"row",gap:"8px"}}>
+                        <BookOpenCheck color={isActive("/admin_fetch")?"#FFFFFF":"#BED0EB"}></BookOpenCheck>
+                        <Text style={{width:"100%",display:"flex",color:isActive("/admin_fetch")?"#FFFFFF":"#BED0EB"}}>
+                        Fetch Tickets
+                        </Text>
+                    </button>
                 </div>
                 </div>        
             {user.role=="STAFF"?   
@@ -189,6 +199,7 @@ return(<>
                         Underway Tickets
                         </Text>
                     </button>
+                   
                     
                 </div>
                 </div>   

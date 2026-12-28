@@ -1,10 +1,13 @@
 import { connect } from "@/axios/axios"
 import { Badge, Button, Table, Text, TextField } from "@radix-ui/themes"
 import { useEffect, useState } from "react"
+import Reassign_admin_tickets from "./reassign_tickets"
+
 
 export default function Fetch_admin_tickets(){
     const [act1,setact1]=useState({active:false})
      const [act2,setact2]=useState({active:false})
+     const[st,setst]=useState(false);
      const [dis,setdis]=useState([])
      const [values,setvalues]=useState({index:0,pages:0})
     const[type,settype]=useState({software:"",hardware:"",networking:""})
@@ -59,12 +62,31 @@ export default function Fetch_admin_tickets(){
             setvalues({index:data.data.index,pages:data.data.pages})
         }
     }
+    const rend=()=>{
+       setst(!st);
+    }
     useEffect(()=>{
         fetch();
     },[])
     return(
         <>
+ <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
+      <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
+            <Text size={"7"} style={{color:"#172C50",fontFamily:"Inter" }} weight={"medium"}>Fetch All Tickets</Text>
+                             <Text weight={"regular"} size={"2"} style={{fontFamily:"Inter",color:"#60798D"}}>
+                                You can view all tickets and reassign them as well</Text>
+        </div>
+        
+        
         <div style={{display:"flex",flexDirection:"row"}}>
+            <button type="button" style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content"}} onClick={rend}>
+                Click
+            </button>
+         
+        
+            <Reassign_admin_tickets open={st} click={()=>setst(false)}/>
+           
+            
         <div style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content",gap:"10px"}}>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content",zIndex:1, background:"#FFFFFF"}}>
                     <Badge size={"2"} variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content"}}  onClick={()=>{setact1({active:!act1.active})}}
@@ -158,17 +180,6 @@ export default function Fetch_admin_tickets(){
                 </div>
                 </div>
                 </div>
-        {/* <p onClick={()=>{setact1({active:!act1.active})}}>Type</p>
-        <div style={{
-            display:"flex",flexDirection:'row',
-            width:"fit-content",
-            transform:act1.active?"translateX(0)":"translateX(-100%)",
-        background:"#03103B 90%",flexGrow:"none",transition: "transform 300ms ease-in-out"
-        }}> 
-        <Text onClick={()=>type_change("hardware")}
-        >James</Text>
-        <p>Volume 2</p>
-        </div> */}
       <div style={{
     height:"100%",width:"100%",display:"flex",flexDirection:"column",overflow:"hidden",
     background:"#FFFFFF",border:"1px solid #D9E5F3",borderRadius:"10px"}}>
@@ -177,11 +188,7 @@ export default function Fetch_admin_tickets(){
         
 
     }}>
-                {/* <Table.Root style={{
-                    position:"relative",height:"100%",display:"flex",width:"100%",
-                    flexDirection:"column",overflow:"hidden"
-                    ,background:"#FFFFFF",border:"1px solid #D9E5F3",borderRadius:"10px"}}>
-                     */}
+                
                         <Table.Row style={{width:"100%",background:"#F5F8FC"}}>
                               <Table.Cell>
                              </Table.Cell>
@@ -301,6 +308,11 @@ export default function Fetch_admin_tickets(){
                               {item?.[10]==null||item?.[10]==""?"not resolved":new Date(item?.[10]).toLocaleDateString("us",{dateStyle:"full"})}      
                                     </Text>
                             </Table.Cell>
+                            <Table.Cell >
+                             <button type="button" onClick={rend}>
+                             Actions</button>
+                            </Table.Cell>
+                            
                              </Table.Row>
                              ))}
                         
@@ -314,7 +326,7 @@ export default function Fetch_admin_tickets(){
         </Text>
     </div>
             </div>
-        
+        </div>
         </>
     )
 }

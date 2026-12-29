@@ -19,6 +19,7 @@ import { Underway_ticket } from "./tickets/category_tickets/assigned_ticket.js";
 import multer from "multer";
 import Fetch_admin_tickets from "./tickets/admin/fetch_tickets.js";
 import Reassign_admin_tickets, { Admin_fetch_ticket, Admin_update_tickets } from "./tickets/admin/reassign_tickets.js";
+import Create_admin from "./tickets/admin/create_admin.js";
 
 configDotenv();
 const app=express();
@@ -48,5 +49,6 @@ app.get('/api/underway_tickets',Underway_ticket);
 app.get('/api/image_download',Image);
 app.post('/api/admin_fetch',Fetch_admin_tickets);
 app.post('/api/admin_reassign',Reassign_admin_tickets,Admin_fetch_ticket,Admin_update_tickets);
+app.post('/api/admin_create',Create_admin);
 Fetch_tickets
 export default app;

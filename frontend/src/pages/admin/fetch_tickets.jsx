@@ -2,13 +2,15 @@ import { connect } from "@/axios/axios"
 import { Badge, Button, Table, Text, TextField } from "@radix-ui/themes"
 import { useEffect, useState } from "react"
 import Reassign_admin_tickets from "./reassign_tickets"
+import { supabase } from "@/auth/supabase"
 
 
 export default function Fetch_admin_tickets(){
     const [act1,setact1]=useState({active:false})
      const [act2,setact2]=useState({active:false})
      const[st,setst]=useState(false);
-     const [dis,setdis]=useState([])
+     const [dis,setdis]=useState([]);
+     const [da,setda]=useState([]);
      const [values,setvalues]=useState({index:0,pages:0})
     const[type,settype]=useState({software:"",hardware:"",networking:""})
     const[state,setstate]=useState({resolved:"",pending:"",assigned:"",escalated:"",underway:""})
@@ -56,18 +58,20 @@ export default function Fetch_admin_tickets(){
             filter:[type1,state1]
         })
         if(data.status==200){
-            alert("fetched");
+            // alert("fetched");
             const fetched=data.data.data.map((v)=>Object.values(v));
             setdis(fetched);
             setvalues({index:data.data.index,pages:data.data.pages})
         }
     }
-    const rend=()=>{
+    const rend=(arr)=>{
+       setda(arr) 
        setst(!st);
     }
     useEffect(()=>{
         fetch();
     },[])
+   
     return(
         <>
  <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
@@ -79,12 +83,12 @@ export default function Fetch_admin_tickets(){
         
         
         <div style={{display:"flex",flexDirection:"row"}}>
-            <button type="button" style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content"}} onClick={rend}>
+            <button type="button" style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content"}} onClick={fetch}>
                 Click
             </button>
          
-        
-            <Reassign_admin_tickets open={st} click={()=>setst(false)}/>
+        <Reassign_admin_tickets open={st} children={da} click={()=>setst(false)}/>
+            
            
             
         <div style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content",gap:"10px"}}>
@@ -309,9 +313,9 @@ export default function Fetch_admin_tickets(){
                                     </Text>
                             </Table.Cell>
                             <Table.Cell >
-                             <button type="button" onClick={rend}>
+                             <button type="button" onClick={()=>rend(item)}>
                              Actions</button>
-                            </Table.Cell>
+                               </Table.Cell>
                             
                              </Table.Row>
                              ))}

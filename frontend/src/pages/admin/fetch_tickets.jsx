@@ -2,13 +2,18 @@ import { connect } from "@/axios/axios"
 import { Badge, Button, Table, Text, TextField } from "@radix-ui/themes"
 import { useEffect, useState } from "react"
 import Reassign_admin_tickets from "./reassign_tickets"
+import { supabase } from "@/auth/supabase"
+import { ArrowLeft, ArrowRight, EllipsisVertical, Search } from "lucide-react"
 
 
 export default function Fetch_admin_tickets(){
     const [act1,setact1]=useState({active:false})
      const [act2,setact2]=useState({active:false})
      const[st,setst]=useState(false);
-     const [dis,setdis]=useState([])
+     const [dis,setdis]=useState([]);
+     const [da,setda]=useState([]);
+     const[nav_active,setnav_active]=useState("reassign");
+     const[activeRow,setactiveRow]=useState(null);
      const [values,setvalues]=useState({index:0,pages:0})
     const[type,settype]=useState({software:"",hardware:"",networking:""})
     const[state,setstate]=useState({resolved:"",pending:"",assigned:"",escalated:"",underway:""})
@@ -56,21 +61,24 @@ export default function Fetch_admin_tickets(){
             filter:[type1,state1]
         })
         if(data.status==200){
-            alert("fetched");
+            // alert("fetched");
             const fetched=data.data.data.map((v)=>Object.values(v));
             setdis(fetched);
             setvalues({index:data.data.index,pages:data.data.pages})
         }
     }
-    const rend=()=>{
+    const rend=(arr)=>{
+       setda(arr) 
+       setnav_active("reassign")
        setst(!st);
     }
     useEffect(()=>{
         fetch();
     },[])
+   
     return(
         <>
- <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
+ <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column",gap:"10px"}}>
       <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
             <Text size={"7"} style={{color:"#172C50",fontFamily:"Inter" }} weight={"medium"}>Fetch All Tickets</Text>
                              <Text weight={"regular"} size={"2"} style={{fontFamily:"Inter",color:"#60798D"}}>
@@ -78,19 +86,31 @@ export default function Fetch_admin_tickets(){
         </div>
         
         
-        <div style={{display:"flex",flexDirection:"row"}}>
-            <button type="button" style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content"}} onClick={rend}>
-                Click
+        <div style={{display:"flex",flexDirection:"row",alignItems:"center",gap:"5px"}}>
+            <button type="button" 
+         style={{width:"fit-content",display:"flex",flexDirection:"row",borderRadius:"8px",background:"#03103B 90%",justifyContent:"center",alignItems:"center",gap:"10px",color:"#FFFFFF",padding:"4px"}}
+             onClick={fetch}                      
+            >
+            
+            <Text size={"2"} style={{fontFamily:"Inter",marginLeft:"5px",letterSpacing:"1px"}}>Filter</Text>
+                              
+                <Search size={"15px"}></Search>
+               
             </button>
          
-        
-            <Reassign_admin_tickets open={st} click={()=>setst(false)}/>
+        <Reassign_admin_tickets open={st} children={da} click={()=>setst(false)}/>
+            
            
             
         <div style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content",gap:"10px"}}>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content",zIndex:1, background:"#FFFFFF"}}>
-                    <Badge size={"2"} variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content"}}  onClick={()=>{setact1({active:!act1.active})}}
-                        >Category</Badge>
+                    <Badge size={"2"} variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content",border:"solid 1px black",background:"none"}}  onClick={()=>{setact1({active:!act1.active})}}
+                        >Category
+                       { act1.active?
+                       <ArrowLeft size={"15px"}></ArrowLeft>:
+                        <ArrowRight  size={"15px"}></ArrowRight>
+                       }
+                        </Badge>
                 </div>
                 <div style={{
     display:"grid",
@@ -127,8 +147,15 @@ export default function Fetch_admin_tickets(){
                 <div style={{overflow:"hidden"}}>
                 <div style={{display:"flex",flexDirection:"row",width:"fit-content",height:"fit-content",gap:"10px"}}>
                 <div style={{display:"flex",width:"fit-content",height:"fit-content",zIndex:1, background:"#FFFFFF"}}>
-                    <Badge size={"2"} color="green" variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content"}}  onClick={()=>{setact2({active:!act2.active})}}
-                        >Urgency</Badge>
+                    <Badge size={"2"} color="green" variant="classic" highContrast style={{display:"flex",width:"fit-content",height:"fit-content",border:"solid 1px black",background:"none"}}
+                     onClick={()=>{setact2({active:!act2.active})}}
+                        >Urgency
+                        
+                        { act2.active?
+                       <ArrowLeft size={"15px"}></ArrowLeft>:
+                        <ArrowRight  size={"15px"}></ArrowRight>
+                       }
+                        </Badge>
                 </div>
                  <div style={{
     display:"grid",
@@ -230,6 +257,9 @@ export default function Fetch_admin_tickets(){
                             <Table.Cell >
                                 <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Resolved</Text>
                             </Table.Cell> 
+                            <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Actions</Text>
+                            </Table.Cell> 
                             
                         </Table.Row>
                   
@@ -308,10 +338,62 @@ export default function Fetch_admin_tickets(){
                               {item?.[10]==null||item?.[10]==""?"not resolved":new Date(item?.[10]).toLocaleDateString("us",{dateStyle:"full"})}      
                                     </Text>
                             </Table.Cell>
-                            <Table.Cell >
-                             <button type="button" onClick={rend}>
-                             Actions</button>
-                            </Table.Cell>
+                            <Table.Cell>
+ <div
+  onClick={(e) => {
+    e.stopPropagation();
+    setactiveRow(activeRow === index ? null : index);
+    rend(item);
+  }}
+ 
+   className="elip"
+
+>
+  <EllipsisVertical />
+
+  {/* <div
+    style={{
+      position: "absolute",
+      top: "100%",
+      right: 0,
+      display: "flex",
+      flexDirection: "row",
+      gap: 8,
+      padding: "6px 10px",
+      background: "#fff",
+      border: "1px solid #d0d7e2",
+      borderRadius: 8,
+      boxShadow: "0 6px 16px rgba(21,44,74,0.12)",
+      zIndex: 10,
+
+      // animation
+      opacity: activeRow === index ? 1 : 0,
+      transform: activeRow === index ? "translateY(0) scale(1)" : "translateY(-6px) scale(0.96)",
+      pointerEvents: activeRow === index ? "auto" : "none",
+      transition: "opacity 180ms ease, transform 180ms ease",
+    }}
+  >
+<button
+  onClick={(e) => {
+    e.stopPropagation();
+    setactiveRow(null);        // close the ellipsis menu
+    rend(item, "reassign");    // open sidebar on Reassign tab
+  }}
+>
+  User 1
+</button>
+<button
+  onClick={(e) => {
+    e.stopPropagation();
+    setactiveRow(null);        // close the ellipsis menu
+    rend(item, "view");        // open sidebar on View tab
+  }}
+>
+  User 2
+</button>
+  </div> */}
+</div>
+</Table.Cell>
                             
                              </Table.Row>
                              ))}
@@ -330,111 +412,3 @@ export default function Fetch_admin_tickets(){
         </>
     )
 }
-
-//return (
-//         <>
-//         {/* <Button onClick={ft}>Click</Button> */}
-//         <div style={{width:"100%",height:"100%",display:"flex",
-//             flexDirection:"column",justifyContent:"left",gap:"10px",marginLeft:"25px"
-//         }}>
-//             {/* <div><Main_Text>{total}</Main_Text></div> */}
-//             <div style={{display:"flex",flexDirection:"column",gap:"2px",
-//                 justifyContent:"left",width:"100%",height:"fit-content"
-//             }}>
-//                 <Heading weight={"bold"} style={{fontSize:"20px",fontFamily:"sans-serif"}} color="black">My Tickets</Heading>
-//                 <Text weight={"light"} style={{fontSize:"18px",fontFamily:"sans-serif",color:"#6B7280"}}>Track status</Text>
-           
-//             </div>
-//             <div style={{display:"flex",flexDirection:"column",flexWrap:"nowrap",
-//                 width:"100%",height:"fit-content",gap:"15px"
-//             }}>
-//                 <div style={{display:"flex",width:min?"100%":"50%",flex:1,height:"fit-content",gap:"5px"}}>
-//                     {/* <TextField.Root></TextField.Root> */}
-                   
-//                     <TextField.Root
-//                     size={"3"}
-//                     style={{width:"100%",color:"black"}}
-//                     placeholder={"Search Tickets..."} name={"ticket_id"} value={input.ticket_id} onChange={change}>
-//                     </TextField.Root>
-//                     <Button variant="classic" highContrast color="blue" style={{cursor:"pointer"}} onClick={filter}><Search></Search></Button>
-//                 </div>
-//                 <div style={{display:"flex",flexDirection:"row",width:"100%",height:"fit-content",gap:"10px"}}>
-//                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
-//                     <Button type="button" size={"2"} variant="classic" highContrast style={{width:"100%"}} onClick={()=>{fetch_tickets(null)}}>Fetch</Button>
-//                 </div>
-//                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
-//                      <Badge type="button" style={{color:fil.pending?"#FFFFFF":"#62758D",borderRadius:"5px",cursor:"pointer",width:"100px",justifyContent:"center",border:"dashed 1px black",padding:"3px",background:fil.pending?"#2362DF":"none"}} onClick={()=>{monitor("pending")}}>Pending</Badge>
-                    
-//                 </div>
-//                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
-//                      <Badge type="Badge"  style={{color:fil.assigned?"#FFFFFF":"#62758D",borderRadius:"5px",cursor:"pointer",width:"100px",justifyContent:"center",border:"dashed 1px black",padding:"3px",background:fil.assigned?"#2362DF":"none"}} onClick={()=>{monitor("assigned")}}>Assigned</Badge>
-//                 </div>
-//                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
-//                      <Badge type="Badge" style={{color:fil.underway?"#FFFFFF":"#62758D",borderRadius:"5px",cursor:"pointer",width:"100px",justifyContent:"center",border:"dashed 1px black",padding:"3px",background:fil.underway?"#2362DF":"none"}} onClick={()=>{monitor("underway")}}>Underway</Badge>
-//                 </div>
-//                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
-//                      <Badge type="Badge"  style={{color:fil.resolved?"#FFFFFF":"#62758D",borderRadius:"5px",cursor:"pointer",width:"100px",justifyContent:"center",border:"dashed 1px black",padding:"3px",background:fil.resolved?"#2362DF":"none"}} onClick={()=>{monitor("resolved")}}>Resolved</Badge>
-//                 </div>
-                
-//                 </div>
-//             </div>
-//             <div style={{display:"flex",flexDirection:"column",width:"100%",height:"100%"}}>
-//                 <Table.Root style={{position:"relative",height:"100%",display:"flex",width:"100%",background:"#FFFFFF",border:"1px solid #D9E5F3",borderRadius:"10px"}}>
-                    
-//                         <Table.Row style={{width:"100%",background:"#F5F8FC"}}>
-//                             <Table.Cell >
-//                                 <Text weight={"medium"} style={{fontFamily:"Inter",color:"#62758D"}}>Ticket ID</Text>
-//                                 </Table.Cell>
-
-//                              <Table.Cell>
-//                                 <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Category</Text>
-//                             </Table.Cell>
-                                
-//                              {/* <Table.Cell >
-//                                 <Text weight={"medium"} style={{color:"#0e4282"}}>ID</Text>
-//                             </Table.Cell>   */}
-//                              <Table.Cell >
-//                                 <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Status</Text>
-//                             </Table.Cell>   
-//                             <Table.Cell >
-//                                 <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Team</Text>
-//                             </Table.Cell> 
-//                             <Table.Cell >
-//                                 <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Date Created</Text>
-//                             </Table.Cell> 
-//                         </Table.Row>
-                  
-//                     <Table.Body >
-//                         {myfetch.map((item,index)=>(
-                            
-                            
-//                             <Table.Row  key={index} className="row">
-//                             {item.map((value,ind)=>(
-//                                 ind!=2?
-//                                 <Table.Cell  key={ind}>
-//                                     {ind==3?<Badge color={value=="assigned"?"yellow":value=="pending"?"red":"green"}>{value}</Badge>:ind==5?<Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>{new Date(value).toLocaleDateString('en-US',{day:"numeric",month:"short",year:"numeric"})}</Text>
-//                                     :
-//                                     ind==0?
-//                                     <Text weight={"medium"} size={"2"} style={{color:"#62758D",fontFamily:"Inter"}}>
-//                                     {value}
-//                                     </Text>:
-//                                     <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
-//                                     {value}
-//                                     </Text>
-//                                     }
-//                                 </Table.Cell>
-//                                 :""
-                                
-//                             ))}
-//                              </Table.Row>
-//                              ))}
-//                         <Table.Row style={{position:"absolute"}}></Table.Row>
-                        
-//                         </Table.Body>
-                    
-
-//                 </Table.Root>
-//             </div>
-//         </div>
-//         </>
-//     )

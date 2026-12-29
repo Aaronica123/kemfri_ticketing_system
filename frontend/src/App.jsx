@@ -10,7 +10,6 @@ import { Toaster } from "sonner"
 import "./App.css"
 import "./index.css"
 import { Suspense,lazy } from "react";
-import Fetch_admin_tickets from "./pages/admin/fetch_tickets";
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Underway_tickets=lazy(() => import('./pages/Underway'));
 const Register=lazy(() => import('./pages/Register'));
@@ -21,6 +20,7 @@ const MyTickets=lazy(() => import('./pages/My_tickets'));
 const Assigned_tickets=lazy(() => import('./pages/Assigned_tickets'));
 const Nav_bar=lazy(() => import('./ui/nav_bar'));
 const Auth=lazy(() => import('./auth/new_auth'));
+const Fetch_admin_tickets=lazy(()=>import('./pages/admin/fetch_tickets'));
 function App() {
 
 
@@ -34,11 +34,13 @@ function App() {
         
           <Routes>
             <Route path="/admin_fetch" element={
+               <Suspense fallback={<div><Spinner size={"3"} style={{fontSize:"500px"}}></Spinner></div>}>
               <Auth>
               <Nav_bar>
               <Fetch_admin_tickets/>
               </Nav_bar>
               </Auth>
+              </Suspense>
               }/>
             <Route path="/register" element={
               <Suspense fallback={<div><Spinner size={"3"} style={{fontSize:"500px"}}></Spinner></div>}>

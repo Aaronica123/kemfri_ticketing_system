@@ -86,7 +86,7 @@ return(<>
 <div style={{width:"100vw",height:"100vh", display:"flex",flexDirection:"row"}}>
     <div style={{
     position:"absolute",
-    zIndex:1,
+    zIndex:4,
     inset:0,
     backdropFilter:"blur(5px)",
     background:"rgba(0,0,0,0.15)",
@@ -100,7 +100,7 @@ return(<>
     <div style={{flex:0,width:"fit-content",display:"flex",height:"100%",
         flexDirection:"column",justifyContent:"left",
         position:"absolute",
-        zIndex:2,inset:0,backdropFilter:"blur(10px)",
+        zIndex:5,inset:0,backdropFilter:"blur(10px)",
         transform:track?"translateX(0)":"translateX(-100%)",
         background:"#03103B 90%",flexGrow:"none",transition: "transform 300ms ease-in-out"
 

@@ -159,19 +159,10 @@ return(<>
                         User Tickets
                         </Text>
                     </button>
-                      <button
-                    onClick={go("/admin_fetch")}
                     
-                    style={{cursor:"pointer",borderRadius:"5px",background:isActive("/admin_fetch")?"#254B85":"",border:isActive("/admin_fetch")?"none":"none",width:"100%",padding:"5px",display:"flex"
-                        ,flexDirection:"row",gap:"8px"}}>
-                        <BookOpenCheck color={isActive("/admin_fetch")?"#FFFFFF":"#BED0EB"}></BookOpenCheck>
-                        <Text style={{width:"100%",display:"flex",color:isActive("/admin_fetch")?"#FFFFFF":"#BED0EB"}}>
-                        Fetch Tickets
-                        </Text>
-                    </button>
                 </div>
                 </div>        
-            {user.role=="STAFF"?   
+            {user.role=="STAFF"||user.role=="ADMIN"?   
             <div style={{
                 width:"100%",height:"fit-content",display:"flex",
                 flexDirection:"column"
@@ -197,6 +188,30 @@ return(<>
                         <BookOpenCheck color={isActive("/underway_tickets")?"#FFFFFF":"#BED0EB"}></BookOpenCheck>
                         <Text style={{width:"100%",display:"flex",color:isActive("/underway_tickets")?"#FFFFFF":"#BED0EB"}}>
                         Underway Tickets
+                        </Text>
+                    </button>
+                   
+                    
+                </div>
+                </div>   
+                :""}
+                {user.role=="ADMIN"?   
+            <div style={{
+                width:"100%",height:"fit-content",display:"flex",
+                flexDirection:"column"
+            }}>
+                <Text size={"2"} style={{padding:"10px",color:"#BED0EB" }}> Admin</Text>
+                <div style={{width:"100%",height:"fit-content",display:"flex",
+                flexDirection:"column",padding:"10px",gap:"12px",marginTop:"-8px"}}>
+                    
+                    <button
+                    onClick={go("/admin_fetch")}
+                    
+                    style={{cursor:"pointer",borderRadius:"5px",background:isActive("/admin_fetch")?"#254B85":"",border:isActive("/admin_fetch")?"none":"none",width:"100%",padding:"5px",display:"flex"
+                        ,flexDirection:"row",gap:"8px"}}>
+                        <BookOpenCheck color={isActive("/admin_fetch")?"#FFFFFF":"#BED0EB"}></BookOpenCheck>
+                        <Text style={{width:"100%",display:"flex",color:isActive("/admin_fetch")?"#FFFFFF":"#BED0EB"}}>
+                        Fetch Tickets
                         </Text>
                     </button>
                    

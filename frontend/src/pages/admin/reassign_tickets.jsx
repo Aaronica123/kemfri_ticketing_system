@@ -1,9 +1,62 @@
+import { supabase } from "@/auth/supabase";
+import { connect } from "@/axios/axios";
 import { Badge, Card, Tabs, Text, TextField } from "@radix-ui/themes";
 import { Search, SquareUser, User, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 
-export default function Reassign_admin_tickets({ open,click }) {
+export default function Reassign_admin_tickets({ open,click,children }) {
+    const[data,setdata]=useState([])
+   
+    console.log(children)
+
+    const reassign=async(e)=>{
+        const res=await connect.post("admin_reassign",{
+            ticket_id:e[0],
+            current_staff:e[1],
+            created:e[2],
+            state:"assigned",
+            staff_id:e[3]
+        })
+        if(res.status==200||res.status==201){
+            alert("Reassign success")
+            return;
+        }
+        else{
+            console.log(res);
+            alert("An error occured");
+            return;
+        }
+    }
     
+useEffect(()=>{
+    const p=children??[];
+    if(p.length>0){
+     const db=async(e)=>{
+        console.log(1)
+        console.log(e)
+        
+       const {data:da1,error}=await supabase.schema("usecase_kemfri").from("staff").select("staff_id,first_name,last_name,staff_category,state").in("staff_category",[e]).order("state",{ascending:true});
+         console.log(2)
+       console.log(da1);
+       console.log(error)
+       if(error){
+        console.log(error)
+        alert("An error occured")
+        throw new Error(error.message);
+       }
+       console.log(2)
+       const fetched=da1.map((val)=>Object.values(val))
+       console.log(fetched)
+       setdata(fetched);
+       return;
+    }
+    db(children?.[1]);
+}else{
+    return;
+}
+},[children])
+
 
     
 
@@ -84,43 +137,44 @@ export default function Reassign_admin_tickets({ open,click }) {
                             </button>
                            </div>
                             </div>
-                            <div style={{marginTop:"10px",display:"flex",flexDirection:"column",width:"100%",gap:"15px"}}>
-                                <Card style={{display:"flex",flexDirection:"column",boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+                           <div style={{marginTop:"10px",
+                            display:"grid",gridAutoRows:"max-content",
+                            maxHeight:"calc(100vh - 250px)",width:"100%",gap:"15px",overflowY:"auto",overflowX:"hidden",
+                             paddingBottom:"20px"}}>
+                              
+                                 
+                                {/* <Card>
+                                    {children.map((v)=>(
+                                        v
+                                    ))}
+                                </Card> */}
+                                 
+                                    {data?.map((v)=>(
+                                        
+                                        <Card style={{display:"flex",flexDirection:"column",
+                                            boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
                }}>
                                     <div style={{display:"flex",flexDirection:'row',alignItems:'center',gap:"10px"}}>
                                     <User size={"80px"} color="#77716B" ></User>
                                     <div style={{display:"flex",flexDirection:"column",width:"100%"}}>
-                                        <Text weight={"medium"} size={"7"}>James User</Text>
-                                          <Text size={"3"} weight="regular" style={{color:"#77716B"}}>Staff ID 546621</Text>
+                                        <Text weight={"medium"} size={"7"}>{v[1]} {v[2]}</Text>
+                                          <Text size={"3"} weight="regular" style={{color:"#77716B"}}>Staff ID {v[0]}</Text>
                                     </div>
                                     <div>
-                                        <Badge size={"3"}>Available</Badge>
+                                        <Badge color={v[4]?"red":"green"} size={"3"}>{v[4]?"Occupied":"Available"}</Badge>
                                     </div>
                                   
                                     </div>
                                     <div style={{width:"100%",justifyContent:"right",alignItems:"flex-end",display:"flex"}}>
-                                      <button style={{width:"15%",borderRadius:"8px",background:"#03103B 90%",color:"#FFFFFF",padding:"5px"}}>Assign</button>
+                                      <button style={{width:"15%",borderRadius:"8px",background:"#03103B 90%",color:"#FFFFFF",padding:"5px"}}
+                                      onClick={()=>reassign([children[0],children[7],children[9],v[0]])}
+                                      >Assign</button>
                                       </div>
 
                                 </Card>
-                                 <Card style={{display:"flex",flexDirection:"column",boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
-               }}>
-                                    <div style={{display:"flex",flexDirection:'row',alignItems:'center',gap:"10px"}}>
-                                    <User size={"80px"} color="#77716B" ></User>
-                                    <div style={{display:"flex",flexDirection:"column",width:"100%"}}>
-                                        <Text weight={"medium"} size={"7"}>James User</Text>
-                                          <Text size={"3"} weight="regular" style={{color:"#77716B"}}>Staff ID 546621</Text>
-                                    </div>
-                                    <div>
-                                        <Badge size={"3"}>Available</Badge>
-                                    </div>
-                                  
-                                    </div>
-                                    <div style={{width:"100%",justifyContent:"right",alignItems:"flex-end",display:"flex"}}>
-                                      <button style={{width:"15%",borderRadius:"8px",background:"#03103B 90%",color:"#FFFFFF",padding:"5px"}}>Assign</button>
-                                      </div>
-
-                                </Card>
+                                    ))}
+                                    
+                                
                                 
                             </div>
                             </div>

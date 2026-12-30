@@ -1,13 +1,13 @@
 import { supabase } from "@/auth/supabase";
 import { connect } from "@/axios/axios";
 import { Badge, Card, Tabs, Text, TextField } from "@radix-ui/themes";
-import { Search, SquareUser, User, X } from "lucide-react";
+import { CircleX, Eye, LogOut, Search, SquareUser, User, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 
 export default function Reassign_admin_tickets({ open,click,children }) {
     const[data,setdata]=useState([])
-   
+
     console.log(children)
 
     const reassign=async(e)=>{
@@ -31,10 +31,11 @@ export default function Reassign_admin_tickets({ open,click,children }) {
     
 useEffect(()=>{
     const p=children??[];
-    if(p.length>0){
+    if(p.length>0&&p?.[3]!="resolved"){
      const db=async(e)=>{
         console.log(1)
         console.log(e)
+        console.log(p[4])
         
        const {data:da1,error}=await supabase.schema("usecase_kemfri").from("staff").select("staff_id,first_name,last_name,staff_category,state").in("staff_category",[e]).order("state",{ascending:true});
          console.log(2)
@@ -125,7 +126,69 @@ useEffect(()=>{
                                 <Text size={"6"} weight={"bold"}>Reassign Ticket</Text>
                                 <Text>Reassign the current ticket to a staff of choice</Text>
                             </div>
-                            <div style={{display:"flex",flexDirection:"row",width:"100%"}}>
+                             
+                            
+                           {children?.[3]=="resolved"?
+                       <div style={{display:"flex",flexDirection:"row",width:"100%",justifyContent:"center"}}>
+                        <Card
+                        style={{display:"flex",flexDirection:"column",
+                            justifyContent:"center",width:"fit-content"
+                            ,gap:"10px"
+                            ,boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+                        }}>
+                            <div style={{display:"flex",width:"100%",justifyContent:"center"}}>
+                                <CircleX size={"50px"} color="red"></CircleX>
+                            </div>
+                            <div style={{width:"100%",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
+                                <Text size={"5"} weight={"bold"}>Assigned Ticket Action Denied</Text>
+                                 <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2"}}>The selected tickets is already resolved and therefore cannot be reassigned</Text>
+                            </div>
+                            <div style={{display:"flex",flexDirection:"row",justifyContent:"center",gap:"10px"}}>
+                                <button 
+                                onClick={click}
+                                style={{width:"30%",
+
+                                    boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+                    
+                                    ,
+                                    cursor:"pointer",borderRadius:"8px",background:"#03103B 90%",color:"#FFFFFF",padding:"5px"
+
+                                }}>
+                                   
+                                  <Text size={"4"} style={{fontFamily:"Inter",display:"flex",flexDirection:"row",
+                                  gap:"8px",
+                                    alignItems:"center",justifyContent:"center",
+                                    letterSpacing:"1px",
+                                    wordSpacing:"1px"}}>
+                                    <Eye size={"20px"}></Eye>
+                                    
+                                    View Ticket
+                                    </Text>  </button>
+                                 <button 
+                                 type="button"
+                                 onClick={click}
+                                 style={{width:"30%",
+                                     cursor:"pointer",
+                                     boxShadow:"0 2px 4px rgba(43, 52, 55, 0.05), 0 5px 12px rgba(43, 52, 55, 0.09),  0 5px 12px rgba(43, 52, 55, 0.09)"
+                    
+                                     ,borderRadius:"8px",border:"solid 1px #03103B",color:"#030303",padding:"5px"
+
+                                }}>
+                                    
+                                     <Text size={"4"} style={{fontFamily:"Inter",display:"flex",flexDirection:"row",
+                                  gap:"8px",
+                                    alignItems:"center",justifyContent:"center",letterSpacing:"1px"}}>
+                                   
+                                    <LogOut></LogOut>
+                                   Exit
+                                    </Text>
+                                </button>
+                            </div>
+                        </Card>
+                        </div>
+                        :   
+                         <div style={{display:"flex",flexDirection:"column",width:"100%",justifyContent:"center"}}>
+                             
                            <div style={{display:"flex",flexDirection:"row",alignItems:"center",gap:"10px",width:"100%"}}>
                             <TextField.Root size={"3"} placeholder="Search for staff by name" style={{width:"100%"}}>
                                 <TextField.Slot>
@@ -136,18 +199,11 @@ useEffect(()=>{
                                 <Search size={"25px"} color="#FFFFFF"></Search>
                             </button>
                            </div>
-                            </div>
+                            
                            <div style={{marginTop:"10px",
                             display:"grid",gridAutoRows:"max-content",
                             maxHeight:"calc(100vh - 250px)",width:"100%",gap:"15px",overflowY:"auto",overflowX:"hidden",
                              paddingBottom:"20px"}}>
-                              
-                                 
-                                {/* <Card>
-                                    {children.map((v)=>(
-                                        v
-                                    ))}
-                                </Card> */}
                                  
                                     {data?.map((v)=>(
                                         
@@ -177,13 +233,17 @@ useEffect(()=>{
                                 
                                 
                             </div>
-                            </div>
-                            
+                           </div>
+                              }
+                              </div>
                         </Tabs.Content>
                     </Tabs.Root>
+                     </div>
+                   
                 </div>
+                
 
-            </div>
+            {/* </div> */}
         </>
     );
 }

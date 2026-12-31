@@ -1,9 +1,9 @@
 import { connect } from "@/axios/axios"
-import { Badge, Button, Table, Text, TextField } from "@radix-ui/themes"
+import { Badge, Button, Card, Link, Skeleton, Table, Text, TextField } from "@radix-ui/themes"
 import { useEffect, useState } from "react"
 import Reassign_admin_tickets from "./reassign_tickets"
 import { supabase } from "@/auth/supabase"
-import { ArrowLeft, ArrowRight, EllipsisVertical, Search } from "lucide-react"
+import { ArrowLeft, ArrowRight, CircleX, EllipsisVertical, Search, TriangleExclamationPoint } from "lucide-react"
 
 
 export default function Fetch_admin_tickets(){
@@ -11,6 +11,8 @@ export default function Fetch_admin_tickets(){
      const [act2,setact2]=useState({active:false})
      const[st,setst]=useState(false);
      const [dis,setdis]=useState([]);
+     const[loading,setloading]=useState(false);
+     const[error,seterror]=useState(false);
      const [da,setda]=useState([]);
      const[nav_active,setnav_active]=useState("reassign");
      const[activeRow,setactiveRow]=useState(null);
@@ -53,7 +55,20 @@ export default function Fetch_admin_tickets(){
         }
         console.log(state)
     }
+    const LoadingRow = ({ columns }) => (
+  <Table.Row>
+    {Array.from({ length: columns }).map((_, i) => (
+      <Table.Cell key={i}>
+        <Skeleton />
+      </Table.Cell>
+    ))}
+  </Table.Row>
+);
     const fetch=async()=>{
+        try {
+            
+       seterror(false);
+        setloading(true);
         const type1=Object.values(type);
         const state1=Object.values(state);
         const data=await connect.post("admin_fetch",{
@@ -65,6 +80,15 @@ export default function Fetch_admin_tickets(){
             const fetched=data.data.data.map((v)=>Object.values(v));
             setdis(fetched);
             setvalues({index:data.data.index,pages:data.data.pages})
+
+        }
+         setloading(false);
+         seterror(false);
+        
+         } catch (error) {
+            console.log(error);
+            setloading(false);
+            seterror(true);
         }
     }
     const rend=(arr)=>{
@@ -265,13 +289,88 @@ export default function Fetch_admin_tickets(){
                   
                     <Table.Body 
                     style={{
-    position: "relative",       // anchor for the absolute footer
+           // anchor for the absolute footer
     flex: 1,
     overflowY: "auto",
+    
     minHeight: 0,
-    paddingBottom: "40px",      // reserve space for the pinned footer
+    paddingBottom: "40px",  
+    height:"400px"    // reserve space for the pinned footer
   }}>
-                        {dis.map((item,index)=>(
+                      {loading
+    ? loading?
+        Array.from({ length: Math.ceil(400 / 48) }).map((_, rowIndex) => (
+        <Table.Row key={rowIndex} style={{ height: 48 }}>
+          {Array.from({ length: 13 }).map((_, i) => {
+            // empty leading cell
+            if (i === 0) return <Table.Cell key={i} />;
+
+            return (
+              <Table.Cell key={i}>
+                <Skeleton
+                  width={
+                    i === 3 ? "95%" :        // Description — longest
+                    i === 8 || i === 9 ? "80%" : // Staff Id & User Id — second longest
+                    i === 10 ? "85%" :       // Created date
+                    i === 11 ? "65%" :       // Resolved
+                    i === 1 || i === 7 ? "45%" : // Ticket ID / Branch
+                    i === 12 ? "20px" :      // Actions icon
+                    "60%"                    // Category, State, Urgency, Team
+                  }
+                  height={i === 12 ? "20px" : "20px"}
+                  style={i === 12 ? { borderRadius: "50%" } : undefined}
+                />
+              </Table.Cell>
+            );
+          })}
+        </Table.Row>
+      ))
+    : ""
+                            :
+                        dis.length<=0?
+<div style={{
+  position: "absolute",
+  inset: 0,                    // top/right/bottom/left: 0
+  zIndex: 1,
+  display: "flex",
+  alignItems: "center",        // vertical center
+  justifyContent: "center",    // horizontal center
+  background: "rgba(255,255,255,0.85)",
+}}>
+                            <Card>
+                                
+                                <div style={{display:"flex",width:"100%",justifyContent:"center"}}>
+                                {error?<CircleX
+                                size={"50px"} color="red"
+                                ></CircleX>:    
+                                <TriangleExclamationPoint size={"50px"} color="orange"></TriangleExclamationPoint>
+}
+                            </div>
+                            <div style={{width:"100%",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
+                                <Text size={"5"} weight={"bold"}>
+                                     {error?
+                                     "Server Timeout"
+                                     :
+                                    "No Tickets"
+                                     }
+                                    </Text>
+                              {/* <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}> */}
+                                {error?
+                                <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}>
+                                Could not establish server connection contact admin or try later
+                                </Text> 
+                                :
+                                <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}>
+                                No tickets have been found try creating a   <Link href="/submit" style={{ color: "blue", textDecoration: "underline" }}>
+    ticket
+  </Link>{" "}
+                                                             first
+                                                             </Text> 
+                                                             }  </div>
+                            </Card>
+                        </div>
+                        :
+                        dis.map((item,index)=>(
                             
                             
                             <Table.Row  key={index} className="row">

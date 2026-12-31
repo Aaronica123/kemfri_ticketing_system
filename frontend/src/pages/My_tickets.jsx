@@ -1,9 +1,9 @@
-import { AlertDialog, Button, DropdownMenu, Spinner, Table, TextField } from "@radix-ui/themes";
+import { AlertDialog, Button, Card, DropdownMenu, Link, Spinner, Table, TextField } from "@radix-ui/themes";
 import Main_Text, { Head_Text, Input_Field } from "../ui/text";
 import { useState } from "react";
 import con, { connect } from "../axios/axios";
 import { useEffect } from "react";
-import {AlertTriangle} from "lucide-react";
+import {AlertTriangle, TriangleExclamationPoint} from "lucide-react";
 import { CheckCircle } from "lucide-react";
 import { XCircle } from "lucide-react";
 import { Badge } from "@radix-ui/themes";
@@ -295,7 +295,34 @@ export default function MyTickets(){
                         </Table.Row>
                   
                     <Table.Body >
-                        {myfetch.map((item,index)=>(
+
+                        {myfetch.length<=0?
+                        
+                        <div style={{
+                          position: "absolute",
+                          inset: 0,                    // top/right/bottom/left: 0
+                          zIndex: 1,
+                          display: "flex",
+                          alignItems: "center",        // vertical center
+                          justifyContent: "center",    // horizontal center
+                          background: "rgba(255,255,255,0.85)",
+                        }}>
+                                                    <Card>
+                                                        
+                                                        <div style={{display:"flex",width:"100%",justifyContent:"center"}}>
+                                                        <TriangleExclamationPoint size={"50px"} color="orange"></TriangleExclamationPoint>
+                                                    </div>
+                                                    <div style={{width:"100%",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
+                                                        <Text size={"5"} weight={"bold"}>No Tickets</Text>
+                                                         <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}>No tickets have been found try creating a   <Link href="/submit" style={{ color: "blue", textDecoration: "underline" }}>
+    ticket
+  </Link>{" "}
+                                                             first</Text>
+                                                                                                                </div>
+                                                    </Card>
+                                                    
+                                                </div>
+                        :myfetch.map((item,index)=>(
                             
                             
                             <Table.Row  key={index} className="row">

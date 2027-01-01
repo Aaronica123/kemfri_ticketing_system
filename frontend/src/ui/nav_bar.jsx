@@ -1,4 +1,4 @@
-import {BarChart} from "lucide-react";
+import {BarChart, Check} from "lucide-react";
 import {  Button, Separator, Spinner,  } from "@radix-ui/themes";
 import { Text } from "@radix-ui/themes";
 import { LogOut } from "lucide-react";
@@ -10,11 +10,12 @@ import { useState } from "react";
 import { SidebarClose } from "lucide-react";
 import { Check_auth } from "../auth/new_auth";
 import { supabase } from "../auth/supabase";
+import { toast } from "sonner";
 import "./nav_bar.css"
 export default function Nav_bar({children}){
 const nav=useNavigate();
 const{user,loading,error}=Check_auth();
-
+const[load,setloading]=useState(false);
 const location = useLocation();
 const isActive = (path) => {
     if(location.pathname === path){
@@ -42,15 +43,40 @@ console.log(usr);
 
 
 const signout=async()=>{
+    try {
+        
+    
+    setloading(true)
     const {data,error}=await supabase.auth.signOut({scope:"local"})
     
-        alert("Signed out successfully");
+   
+        // alert("Signed out successfully");
+          toast(
+  <div style={{display:"flex",flexDirection:"row",alignItems:"center", gap:"10px",}}>
+  <Check color="#2362DF"></Check>       
+  <div style={{width:"fit-content",display:"flex",flexDirection:"column"}}>
+  <Text weight={"bold"} style={{fontFamily:"Inter"}}>Logout Success</Text>
+  
+
+    <Text weight={"regular"} size={"1"} style={{fontFamily:"Inter",color:"#60798D"}}>
+        Your logout action was successfull
+        </Text>
+
+  </div>
+  </div>,{position:"top-right",action:{label:"Close",onClick:()=>{}},actionButtonStyle:{background:"#FFFFFF",color:"#2362DF",},
+  style:{background:"#EDF4FF",border:"1px solid #C7DBFF"}});
         nav('/', { replace: true });
        localStorage.removeItem('lastname');
        localStorage.removeItem('firstname');
        setlg(false);
        console.log(data);
-       console.log(error)
+       console.log(error);
+       setloading(false);
+       return;
+       } catch (error) {
+        setloading(false);
+        return;
+    }
  
 
 }
@@ -201,10 +227,15 @@ return(<>
                  <button
                    onClick={signout}
                     style={{cursor:"pointer",borderRadius:"5px",background:"#254B85",border:"solid 1px #BED0EB",width:"100%",padding:"5px",display:"flex"
-                        ,flexDirection:"row",gap:"8px"}}>
+                        ,flexDirection:"row",gap:"8px",alignItems:"center"}}>
+                        {load?<Spinner></Spinner>:  
                         <LogOut color={"#FFFFFF"}></LogOut>
+                        }
                         <Text style={{width:"100%",display:"flex",color:"#FFFFFF"}}>
-                        Log out
+                        {load?
+                        "Logging out":
+                        "Log out"
+}
                         </Text>
                     </button>
                    

@@ -1,0 +1,35 @@
+
+.sidebar {
+  flex: 0;
+  width: fit-content;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: left;
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  backdrop-filter: blur(10px);
+  transform: translateX(-100%);
+  background: #03103B 90%;
+  flex-grow: none;
+  transition: transform 300ms ease-in-out;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+.blr{
+    position:absolute;
+    z-index:4;
+    inset:0;
+    backdrop-filter:blur(5px);
+    background:rgba(0,0,0,0.15);
+    opacity:0;
+    pointer-events:none;
+
+}
+.blr.active{
+    pointer-events: auto;
+    opacity: 1;
+}

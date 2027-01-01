@@ -1,9 +1,9 @@
-import { AlertDialog, Button, Card, DropdownMenu, Link, Spinner, Table, TextField } from "@radix-ui/themes";
+import { AlertDialog, Button, Card, DropdownMenu, Link, Skeleton, Spinner, Table, TextField } from "@radix-ui/themes";
 import Main_Text, { Head_Text, Input_Field } from "../ui/text";
 import { useState } from "react";
 import con, { connect } from "../axios/axios";
 import { useEffect } from "react";
-import {AlertTriangle, TriangleExclamationPoint} from "lucide-react";
+import {AlertTriangle, CircleX, TriangleExclamationPoint} from "lucide-react";
 import { CheckCircle } from "lucide-react";
 import { XCircle } from "lucide-react";
 import { Badge } from "@radix-ui/themes";
@@ -24,6 +24,8 @@ export default function MyTickets(){
     const [final,setfinal]=useState([]);
     const [index,setindex]=useState(1);
     const [total,settotal]=useState("");
+    const[loading,setloading]=useState(false);
+    const[error,seterror]=useState(false);
     const[track,settrack]=useState(false);
     const [input,setinput]=useState({ticket_id:""})
     const [load,setload]=useState(false);
@@ -74,7 +76,11 @@ export default function MyTickets(){
         // set_final_index(index);
     }
     const fetch_tickets=async(type)=>{
+        try {
+            
+        
         settrack(false)
+        setloading(true)
         settype(type)
         let data;
         if(fil.assigned&&fil.pending&&fil.resolved&&fil.underway){
@@ -122,6 +128,7 @@ export default function MyTickets(){
 
     console.log(data.data.data)
         if(data.data?.data){
+            setloading(false)
         toast(
   <div style={{display:"flex",flexDirection:"row",alignItems:"center", gap:"10px",}}>
   <Bell color="#2362DF"></Bell>       
@@ -135,6 +142,7 @@ export default function MyTickets(){
          setfetch(fetched)
          settrack(true)
          setload(false)
+          setloading(false)
         }
         else{
              toast(
@@ -150,9 +158,15 @@ export default function MyTickets(){
             setfinal([]);
             settrack(true)
             setload(true)
+             setloading(false)
         }
         
-        
+       } catch (error) {
+
+            setloading(false);
+            seterror(true);
+            return;
+        } 
        
     }
     useEffect(()=>{
@@ -272,6 +286,7 @@ export default function MyTickets(){
                 <Table.Root style={{position:"relative",height:"100%",display:"flex",width:"100%",background:"#FFFFFF",border:"1px solid #D9E5F3",borderRadius:"10px"}}>
                     
                         <Table.Row style={{width:"100%",background:"#F5F8FC"}}>
+                            <Table.Cell></Table.Cell>
                             <Table.Cell >
                                 <Text weight={"medium"} style={{fontFamily:"Inter",color:"#62758D"}}>Ticket ID</Text>
                                 </Table.Cell>
@@ -283,6 +298,9 @@ export default function MyTickets(){
                              {/* <Table.Cell >
                                 <Text weight={"medium"} style={{color:"#0e4282"}}>ID</Text>
                             </Table.Cell>   */}
+                             <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Description</Text>
+                            </Table.Cell>
                              <Table.Cell >
                                 <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Status</Text>
                             </Table.Cell>   
@@ -296,7 +314,35 @@ export default function MyTickets(){
                   
                     <Table.Body >
 
-                        {myfetch.length<=0?
+                        {
+                        loading?loading?
+        Array.from({ length: Math.ceil(400 / 48) }).map((_, rowIndex) => (
+        <Table.Row key={rowIndex} style={{ height: 48 }}>
+          {Array.from({ length: 7 }).map((_, i) => {
+            // empty leading cell
+         if (i === 0) return <Table.Cell key={i} />;
+
+            return (
+              <Table.Cell key={i}>
+                <Skeleton
+                  width={
+                    i === 1 ? "50%" :        // Description — longest
+                    i === 2 || i === 3 ? "50" : // Staff Id & User Id — second longest
+                    i === 6 ? "50" :       // Created date
+                    "65%"        // Category, State, Urgency, Team
+                  }
+                  height={i === 12 ? "20px" : "20px"}
+                  style={i === 12 ? { borderRadius: "50%" } : undefined}
+                />
+              </Table.Cell>
+            );
+          })}
+        </Table.Row>
+      ))
+    : ""
+                            
+                        :
+                        myfetch.length<=0?
                         
                         <div style={{
                           position: "absolute",
@@ -307,40 +353,70 @@ export default function MyTickets(){
                           justifyContent: "center",    // horizontal center
                           background: "rgba(255,255,255,0.85)",
                         }}>
-                                                    <Card>
-                                                        
-                                                        <div style={{display:"flex",width:"100%",justifyContent:"center"}}>
-                                                        <TriangleExclamationPoint size={"50px"} color="orange"></TriangleExclamationPoint>
-                                                    </div>
-                                                    <div style={{width:"100%",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
-                                                        <Text size={"5"} weight={"bold"}>No Tickets</Text>
-                                                         <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}>No tickets have been found try creating a   <Link href="/submit" style={{ color: "blue", textDecoration: "underline" }}>
+                                                   <Card>
+                                
+                                <div style={{display:"flex",width:"100%",justifyContent:"center"}}>
+                                {error?<CircleX
+                                size={"50px"} color="red"
+                                ></CircleX>:   
+                                 
+                                <TriangleExclamationPoint size={"50px"} color="orange"></TriangleExclamationPoint>
+}
+                            </div>
+                            <div style={{width:"100%",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
+                                <Text size={"5"} weight={"bold"}>
+                                     {error?
+                                     "Server Timeout"
+                                     :
+                                    "No Tickets"
+                                     }
+                                    </Text>
+                              {/* <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}> */}
+                                {error?
+                                <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}>
+                                Could not establish server connection contact admin or try later
+                                </Text> 
+                                :
+                                <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}>
+                                No tickets have been found try creating a   <Link href="/submit" style={{ color: "blue", textDecoration: "underline" }}>
     ticket
   </Link>{" "}
-                                                             first</Text>
-                                                                                                                </div>
-                                                    </Card>
+                                                             first
+                                                             </Text> 
+                                                             }  </div>
+                            </Card>
                                                     
                                                 </div>
                         :myfetch.map((item,index)=>(
                             
                             
                             <Table.Row  key={index} className="row">
+                                <Table.Cell>
+                                     <Text weight={"medium"} size={"2"} style={{color:"#62758D",fontFamily:"Inter"}}>
+                                    {index+1}
+                                    </Text>
+                                </Table.Cell>
                             {item.map((value,ind)=>(
-                                ind!=2?
+                               
                                 <Table.Cell  key={ind}>
-                                    {ind==3?<Badge color={value=="assigned"?"yellow":value=="pending"?"red":"green"}>{value}</Badge>:ind==5?<Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>{new Date(value).toLocaleDateString('en-US',{day:"numeric",month:"short",year:"numeric"})}</Text>
+                                    {ind==3?<Badge color={value=="assigned"?"yellow":value=="pending"?"red":"green"}>{value}</Badge>:
+                                    ind==5?<Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                                        {new Date(value).toLocaleDateString('en-US',{dateStyle:"full"})}</Text>
                                     :
                                     ind==0?
                                     <Text weight={"medium"} size={"2"} style={{color:"#62758D",fontFamily:"Inter"}}>
                                     {value}
-                                    </Text>:
+                                    </Text>:ind==2?
+                                    <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
+                              {String(value).slice(0,50)}...      
+                                    </Text>
+                                    :
                                     <Text weight={"medium"} size={"2"} style={{color:"#152C4A",fontFamily:"Inter"}}>
                                     {value}
                                     </Text>
                                     }
                                 </Table.Cell>
-                                :""
+                                
                                 
                             ))}
                              </Table.Row>

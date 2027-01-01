@@ -1,23 +1,16 @@
-
 import {BarChart} from "lucide-react";
 import {  Button, Separator, Spinner,  } from "@radix-ui/themes";
-
-
 import { Text } from "@radix-ui/themes";
 import { LogOut } from "lucide-react";
 import { LayoutDashboard } from "lucide-react";
-
 import { BookOpenCheck } from "lucide-react";
 import { ListTodo } from "lucide-react";
-
 import { useNavigate,useLocation } from "react-router-dom";
 import { useState } from "react";
-
 import { SidebarClose } from "lucide-react";
-
-
 import { Check_auth } from "../auth/new_auth";
 import { supabase } from "../auth/supabase";
+import "./nav_bar.css"
 export default function Nav_bar({children}){
 const nav=useNavigate();
 const{user,loading,error}=Check_auth();
@@ -84,27 +77,9 @@ else{
 return(<>
 
 <div style={{width:"100vw",height:"100vh", display:"flex",flexDirection:"row"}}>
-    <div style={{
-    position:"absolute",
-    zIndex:4,
-    inset:0,
-    backdropFilter:"blur(5px)",
-    background:"rgba(0,0,0,0.15)",
-    opacity:track?1:0,
-    pointerEvents:track?"auto":"none"
-    
-    
+    <div className={`blr ${track?"active":""}`} onClick={handle}></div>
 
-}} onClick={handle}></div>
-
-    <div style={{flex:0,width:"fit-content",display:"flex",height:"100%",
-        flexDirection:"column",justifyContent:"left",
-        position:"absolute",
-        zIndex:5,inset:0,backdropFilter:"blur(10px)",
-        transform:track?"translateX(0)":"translateX(-100%)",
-        background:"#03103B 90%",flexGrow:"none",transition: "transform 300ms ease-in-out"
-
-       }} >
+    <div className={`sidebar ${track?"open":""}`} >
         
             <div style={{width:"100%",height:"fit-content",display:'flex',justifyContent:"left",padding:"10px",gap:"5px",marginTop:"15px",borderBottom:"solid 1px #BED0EB"}}>
             {/* <Avatar fallback="KM" size={"4"} src="" color="blue" radius="medium"></Avatar>  */}

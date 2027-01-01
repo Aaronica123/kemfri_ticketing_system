@@ -84,29 +84,20 @@ export default function SubmitForm(){
 
     return(
         <>
-        <div style={{width:"80%", height:"100%",
+        <div style={{width:"100%", height:"100%",
             display:"flex", flexDirection:"column", justifyContent:"center",alignItems:"center",
             gap:"15px",marginLeft:"25px"
         }}>
             <div style={{display:"flex",flexDirection:"column",width:"100%",justifyContent:"left"}}>
-            <div style={{width:"100%",height:"fit-content",justifyContent:"left",flexDirection:"column",
-                            display:"flex",gap:"5px",alignItems:"start"
-                        }}>
-                            
-                            <div style={{width:"fit-content",
-                   flexDirection:"column",display:"flex",height:"fit-content",gap:"1px"
-                 }}> 
+            
                  <Text size={"7"} style={{color:"#172C50",fontFamily:"Inter" }} weight={"medium"}>Submit Ticket</Text>
                  <Child_text1>Create a ticket using the form below</Child_text1>
                  
-                </div>
-          
                 
-            </div> 
             </div>
             <div style={{display:"flex",width:"100%",height:"100%",justifyContent:"left"}}>
                 <Card style={{display:"flex",flexDirection:"column",
-                    justifyContent:'left',width:"600px",height:"400px",padding:"20px",
+                    justifyContent:'left',width:"1000px",height:"500px",padding:"20px",
                     gap:"15px"
                 }}> 
                     {/* <div style={{width:"fit-content",display:"flex",flexDirection:"row",gap:"10px"}}>
@@ -134,6 +125,7 @@ export default function SubmitForm(){
                        <TextArea required value={form.ticket_issue} variant="surface" size={"3"} color="black" resize={"vertical"} placeholder="Describe Issue" onChange={form_change} name="ticket_issue"  style={{width:"100%",height:"100%",fontSize:"20px",color:"black",fontWeight:"bold"}} >
                        </TextArea>
                     </div>
+                    <div style={{width:"100%",display:"flex",justifyContent:"right"}}>
                     <button onClick={create_ticket} type="button" style={{width:"30%",backgroundColor:"#0865C4",padding:"8px",borderRadius:"8px",justifyContent:"center",alignItems:"center"}}>
                             {track?<Text weight={"regular"} size={"4"} style={{fontFamily:"Inter",color:"#FFFFFF",display:"flex",flexDirection:"row",justifyContent:"center",alignItems:"center",gap:"5px"}}>
                                 
@@ -143,6 +135,7 @@ export default function SubmitForm(){
                                 Create</Text>
 }
                             </button>
+                            </div>
                 </Card>
 
             </div>

@@ -19,6 +19,7 @@ import Header_txt from "../../reusable/text";
 import { Child_text3 } from "../../reusable/text";
 import { SquareExclamationPoint,Bell } from "lucide-react";
 import {toast} from "sonner"
+import "./My_tickets.css"
 export default function MyTickets(){
     
     const [final,setfinal]=useState([]);
@@ -32,6 +33,7 @@ export default function MyTickets(){
     const min=useMediaQuery({maxWidth:"768px"})
     const[type,settype]=useState(null);
     const{user}=Check_auth();
+    const mp=[1,2,3,4];
     const[myfetch,setfetch]=useState([])
     
     const[fil,setfilter]=useState({assigned:null,pending:null,underway:null,resolved:null})
@@ -239,7 +241,8 @@ export default function MyTickets(){
         <>
         {/* <Button onClick={ft}>Click</Button> */}
         <div style={{width:"100%",height:"100%",display:"flex",
-            flexDirection:"column",justifyContent:"left",gap:"10px",marginLeft:"25px"
+            flexDirection:"column",justifyContent:"left",gap:"10px",marginLeft:"25px",
+            overflowX:"hidden"
         }}>
             {/* <div><Main_Text>{total}</Main_Text></div> */}
             <div style={{display:"flex",flexDirection:"column",gap:"2px",
@@ -252,8 +255,8 @@ export default function MyTickets(){
             <div style={{display:"flex",flexDirection:"column",flexWrap:"nowrap",
                 width:"100%",height:"fit-content",gap:"15px"
             }}>
-                <div style={{display:"flex",width:min?"100%":"50%",flex:1,height:"fit-content",gap:"5px"}}>
-                    {/* <TextField.Root></TextField.Root> */}
+                <div style={{display:"flex",width:"fit-content",flex:1,height:"fit-content",gap:"5px"}}>
+                    
                    
                     <TextField.Root
                     size={"3"}
@@ -262,10 +265,13 @@ export default function MyTickets(){
                     </TextField.Root>
                     <Button variant="classic" highContrast color="blue" style={{cursor:"pointer"}} onClick={filter}><Search></Search></Button>
                 </div>
-                <div style={{display:"flex",flexDirection:"row",width:"100%",height:"fit-content",gap:"10px"}}>
+                <div className="mytickets_filter_parent">
                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
                     <Button type="button" size={"2"} variant="classic" highContrast style={{width:"100%"}} onClick={()=>{fetch_tickets(null)}}>Fetch</Button>
                 </div>
+                {/* <div
+                style={{display:"flex",flexDirection:"row",width:"100%",height:"fit-content",gap:"10px",flexWrap:"wrap"}}
+                > */}
                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
                      <Badge type="button" style={{color:fil.pending?"#FFFFFF":"#62758D",borderRadius:"5px",cursor:"pointer",width:"100px",justifyContent:"center",border:"dashed 1px black",padding:"3px",background:fil.pending?"#2362DF":"none"}} onClick={()=>{monitor("pending")}}>Pending</Badge>
                     
@@ -279,10 +285,112 @@ export default function MyTickets(){
                 <div style={{display:"flex",width:"fit-content",height:"fit-content"}}>
                      <Badge type="Badge"  style={{color:fil.resolved?"#FFFFFF":"#62758D",borderRadius:"5px",cursor:"pointer",width:"100px",justifyContent:"center",border:"dashed 1px black",padding:"3px",background:fil.resolved?"#2362DF":"none"}} onClick={()=>{monitor("resolved")}}>Resolved</Badge>
                 </div>
-                
                 </div>
+                
             </div>
-            <div style={{display:"flex",flexDirection:"column",width:"100%",height:"100%"}}>
+            <div className="mytickets_card">
+                {loading?
+                <div style={{display:"flex",flexDirection:"column",gap:"10px"}}>
+                {mp.map(()=>(
+                    <Skeleton>
+                    <Card  style={{display:"flex",flexDirection:"column",height:"100%",width:"90%",gap:"10px",minHeight:"fit-content",boxShadow: "0 1px 2px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)"}}>
+                    <div style={{display:"flex",width:"100%"}}>
+                        <Text size={"2"} weight={"light"}>
+                            Created on {new Date().toLocaleDateString("us",{dateStyle:"full"})}
+                        </Text>
+                    </div>
+                    <div style={{display:"flex",flexDirection:"row",width:"100%"}}>
+                        <div style={{display:"flex",width:"100%",flexDirection:"column"}}> 
+                            <Text size={"5"} weight={"regular"}>
+                         
+                            </Text>
+                            <Text size={"3"}>
+                               
+                            </Text>
+                        </div>
+                        <div style={{display:"flex",width:"fit-content"}}>
+                            <Badge></Badge>
+                        </div>
+                    </div>
+                        <button style={{display:"flex",width:"100%",border:"solid 1px black",padding:"3px",
+                            borderRadius:"5px",justifyContent:"center",marginTop:"10px",color:"#FFFFFF",background:"#03103B 90%"}}>
+                            <Text>Expand</Text>
+                        </button>
+                   
+                </Card>
+                </Skeleton>
+                ))}    
+               
+                </div>
+                :myfetch.length<=0?                        
+                        
+                                                   <Card>
+                                
+                                <div style={{display:"flex",width:"100%",justifyContent:"center"}}>
+                                {error?<CircleX
+                                size={"50px"} color="red"
+                                ></CircleX>:   
+                                 
+                                <TriangleExclamationPoint size={"50px"} color="orange"></TriangleExclamationPoint>
+}
+                            </div>
+                            <div style={{width:"100%",display:"flex",flexDirection:"column",justifyContent:"center",alignItems:"center"}}>
+                                <Text size={"5"} weight={"bold"}>
+                                     {error?
+                                     "Server Timeout"
+                                     :
+                                    "No Tickets"
+                                     }
+                                    </Text>
+                              {/* <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}> */}
+                                {error?
+                                <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}>
+                                Could not establish server connection contact admin or try later
+                                </Text> 
+                                :
+                                <Text size={"2"} weight={"regular"} style={{color:"#7d7d7dd2",gap:"5px"}}>
+                                No tickets have been found try creating a   <Link href="/submit" style={{ color: "blue", textDecoration: "underline" }}>
+    ticket
+  </Link>{" "}
+                                                             first
+                                                             </Text> 
+                                                             }  </div>
+                            </Card>
+                                                    
+                                                
+                :myfetch.map((val,index)=>(
+
+              
+                <Card  style={{display:"flex",flexDirection:"column",height:"100%",width:"90%",gap:"10px",minHeight:"fit-content",boxShadow: "0 1px 2px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08)"}}>
+                    
+                    <div style={{display:"flex",width:"100%"}}>
+                        <Text size={"2"} weight={"light"}>
+                            Created on {new Date(val?.[5]).toLocaleDateString("us",{dateStyle:"full"})}
+                        </Text>
+                    </div>
+                    <div style={{display:"flex",flexDirection:"row",width:"100%"}}>
+                        <div style={{display:"flex",width:"100%",flexDirection:"column"}}> 
+                            <Text size={"5"} weight={"regular"}>
+                                {val[0]}
+                            </Text>
+                            <Text size={"3"}>
+                                {val[1]}
+                            </Text>
+                        </div>
+                        <div style={{display:"flex",width:"fit-content"}}>
+                            <Badge color={val[3]=="assigned"?"yellow":val[3]=="pending"?"red":"green"}>{val[3]}</Badge>
+                        </div>
+                    </div>
+                        <button style={{display:"flex",width:"100%",border:"solid 1px black",padding:"5px",
+                            borderRadius:"5px",justifyContent:"center",marginTop:"10px",color:"#FFFFFF",background:"#03103B 90%"}}>
+                            <Text>Expand</Text>
+                        </button>
+                   
+                </Card>
+                  ))
+                }
+            </div>
+            <div className="mytickets_table">
                 <Table.Root style={{position:"relative",height:"100%",display:"flex",width:"100%",background:"#FFFFFF",border:"1px solid #D9E5F3",borderRadius:"10px"}}>
                     
                         <Table.Row style={{width:"100%",background:"#F5F8FC"}}>
@@ -427,214 +535,7 @@ export default function MyTickets(){
                     
 
                 </Table.Root>
-                {/* <Table.Root size={"3"} variant="surface" style={{height:"100%",overflow:"scroll"}}>
-                    <Table.Header>
-                        
-                        
-                            {min?
-                            <Table.Row>
-                            <Table.Cell>
-                                Ticket
-                            </Table.Cell>
-                            <Table.Cell>
-                                Category
-                            </Table.Cell>
-                            <Table.Cell>
-                                State
-                            </Table.Cell>
-                            </Table.Row>:
-                            <Table.Row>
-                            <Table.Cell>Ticket</Table.Cell>
-                            <Table.Cell>Subject</Table.Cell>
-                            <Table.Cell>Description</Table.Cell>
-                            <Table.Cell>Status</Table.Cell>
-                            <Table.Cell>Team</Table.Cell>
-                            <Table.Cell>Created</Table.Cell>
-                            
-                            </Table.Row>
-                            }
-                        
-                    </Table.Header>
-                    {!track?
-                    <div style={{display:"flex",position:"fixed",justifyContent:"center",padding:"10px",width:"100%"}}>
-                    <Spinner size={"3"}></Spinner>
-                    </div>:
-                    load?
-                    <div style={{position:'fixed',width:"100%",display:"flex",flexDirection:"row",justifyContent:"center",padding:"5px",gap:"10px"}}>
-                        <ListX size={"50"} color="red"></ListX>
-                        <Head_Mess>No Tickets Found</Head_Mess>
-                    </div>:
-                    <Table.Body >
-                        {min?myfetch.map((item,index)=>(
-                            <AlertDialog.Root>
-                            <AlertDialog.Trigger>
-                            
-                            <Table.Row key={index} style={{cursor:"pointer"}} className="row">
-                            {item.map((value,ind)=>(
-                                ind==0||ind==1||ind==3?
-                                <Table.Cell key={ind}>
-                                    {ind==3?<Badge color={value=="assigned"?"yellow":value=="pending"?"red":"green"}>{value}</Badge>:value}
-                                </Table.Cell>
-                                :""
-                            ))}
-                             </Table.Row>
-                             </AlertDialog.Trigger>
-                             <AlertDialog.Content style={{justifyContent:"center", display:"flex",width:"fit-content",flexDirection:"column",gap:"15px"}}>
-                                <AlertDialog.Description style={{cursor:"default",justifyContent:"center",display:'flex',flexDirection:"row",gap:"30px",padding:"5px",width:"fit-content"}}>
-                                    
-                                    <div style={{display:"flex",flexDirection:"column",gap:"10px",width:"100%"}}>
-                                        {item.map((value,ind)=>(
-                                ind==0?<div style={{flexDirection:"row",width:"100%",display:"flex",}}>
-                                    <Head_Text>Ticket</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>:ind==1?
-                                <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Category</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>
-                                :ind==2?
-                                 <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Description</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>
-                                :ind==3?
-                                <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Status</Head_Text>
-                                    <div style={{width:"100%"}}>
-                                    <Badge size={"3"} color={value=="assigned"?"yellow":value=="pending"?"red":"green"} style={{width:"fit-content"}}>{value}</Badge>
-                                    </div>
-                                </div>
-                                :ind==4?
-                                <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Team</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>
-                                :    
-                                 <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Date</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>                        
-                                
-                            ))}
-                                    </div>
-                                </AlertDialog.Description>
-                                <AlertDialog.Cancel style={{display:"flex",width:"fit-content",cursor:"pointer"}}>
-                                    <Button>Go Back</Button>
-                                </AlertDialog.Cancel>
-                             </AlertDialog.Content>
-                             </AlertDialog.Root>
-                        ))
-                        :
-                        myfetch.map((item,index)=>(
-                            <AlertDialog.Root>
-                            <AlertDialog.Trigger>
-                            
-                            <Table.Row key={index} style={{cursor:"pointer"}} className="row">
-                            {item.map((value,ind)=>(
-                                
-                                <Table.Cell key={ind}>
-                                    {ind==3?<Badge color={value=="assigned"?"yellow":value=="pending"?"red":"green"}>{value}</Badge>:value}
-                                </Table.Cell>
-                                
-                            ))}
-                             </Table.Row>
-                             </AlertDialog.Trigger>
-                             <AlertDialog.Content style={{justifyContent:"center", display:"flex",width:"fit-content",flexDirection:"column",gap:"15px"}}>
-                               <AlertDialog.Description style={{cursor:"default",justifyContent:"center",display:'flex',flexDirection:"row",gap:"30px",padding:"5px",width:"fit-content"}}>
-                                    
-                                    <div style={{display:"flex",flexDirection:"column",gap:"10px",width:"100%"}}>
-                                        {item.map((value,ind)=>(
-                                ind==0?<div style={{flexDirection:"row",width:"100%",display:"flex",}}>
-                                    <Head_Text>Ticket</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>:ind==1?
-                                <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Category</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>
-                                :ind==2?
-                                 <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Description</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>
-                                :ind==3?
-                                <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Status</Head_Text>
-                                    <div style={{width:"100%"}}>
-                                    <Badge size={"3"} color={value=="assigned"?"yellow":value=="pending"?"red":"green"} style={{width:"fit-content"}}>{value}</Badge>
-                                    </div>
-                                </div>
-                                :ind==4?
-                                <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Team</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>
-                                :    
-                                 <div style={{flexDirection:"row",display:"flex",}}>
-                                    <Head_Text>Date</Head_Text>
-                                    <Main_Text key={ind}>
-                                    {value}
-                                </Main_Text>
-                                </div>                        
-                                
-                            ))}
-                                    </div>
-                                </AlertDialog.Description>
-                                <AlertDialog.Cancel style={{display:"flex",width:"fit-content",cursor:"pointer"}}>
-                                    <Button>Go Back</Button>
-                                </AlertDialog.Cancel>
-                             </AlertDialog.Content>
-                             </AlertDialog.Root>
-                        ))
-                        }
-                       
-                       
-                    </Table.Body>
-}
-
-                </Table.Root> */}
-                {/* {myfetch.length>0?
-                    <div style={{position:"",bottom:"1px",left:"5px",display:"flex",flexDirection:"row",width:"fit-content",height:"15%",padding:"5px"}}>
-                         
-                        <div style={{width:"fit-content",justifyContent:"center",alignItems:'center'}}>
-                        <Badge size={"3"} color={"teal"}>{index}</Badge>
-                        </div>
-                        <div style={{display:"flex",width:"100%",justifyContent:"right",gap:"10px",marginBottom:"3px",marginRight:"2px"}}>
-                        <Button color={"bronze"} variant="outline" onClick={back}style={{cursor:"pointer"}}>Back</Button>
-                        <Button color={"teal"} onClick={next} style={{cursor:"pointer"}}>Next</Button>
-                        {track?
-                         <Button style={{cursor:"pointer",display:"flex", gap:"5px"}} onClick={fetch}><RefreshCcw></RefreshCcw>
-                        Refresh</Button>
-                        :""
-                        }
-                        </div>
-                        
-
-                    
-                       </div>
-                       :
-                       <div style={{position:"fixed",bottom:"1px",left:"5px",display:"flex",flexDirection:"row",height:"fit-content",gap:"5px",padding:"5px"}}>
-                        <Badge size={"3"} color={"teal"}>{index}</Badge>
-                       </div>
-                       } */}
+                
             </div>
         </div>
         </>

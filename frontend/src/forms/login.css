@@ -1,0 +1,44 @@
+.imagediv{
+
+    padding:10px;
+    width:100%;
+    height:100%;
+    display:flex;
+    position:relative
+}
+
+.loginform{
+    width:448px;
+    height:400px;
+    display:flex;
+    flex-direction:column;
+    gap:15px
+}
+.logindiv{
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:0px
+}
+@media (max-width:768px) {
+    .imagediv{
+        display: none;
+    }
+    .loginform{
+    width:fit-content;
+    height:fit-content;
+    display:flex;
+    flex-direction:column;
+}
+.logindiv{
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:10px
+}
+    
+}

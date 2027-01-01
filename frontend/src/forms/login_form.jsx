@@ -12,6 +12,7 @@ import {toast} from "sonner"
 import { Bell } from "lucide-react";
 import { SquareExclamationPoint } from "lucide-react";
 import login_image from "./logimg.webp"
+import "./login.css"
 
 export default function Login_form(){
 
@@ -75,14 +76,14 @@ export default function Login_form(){
     <div style={{width:"100vw",height:"100vh",boxSizing:"border-box",display:"flex",
         flexDirection:"row",justifyContent:"center",alignItems:"center",background:"#F7FBFE"}}>
 
-        <div style={{padding:"10px",width:'100%',height:"100%",display:"flex",position:"relative" }}>
+        <div className="imagediv">
             <img src={login_image} fetchPriority="high" loading="eager" alt="Image of aqua marine life" style={{width:"100%",height:"100%",borderRadius:"10px"}}/>
            
         </div>
         <div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column"}}>
            
-            <div style={{width:"100%",height:'100%',display:"flex",justifyContent:"center",alignItems:"center"}}>
-                <Card variant="ghost" style={{width:"448px",height:"400px",display:'flex',flexDirection:"column",gap:"15px"}}>
+            <div className="logindiv">
+                <Card variant="ghost" className="loginform">
                      <div style={{width:"100%",height:"fit-content",display:"flex",flexDirection:"column"}}>
                         <Text weight={"bold"} size={"2"} style={{fontFamily:"Inter",color:"#0865C4"}}>
                             {String("Kenya Marine And Fisheries Research Institute").toUpperCase()}

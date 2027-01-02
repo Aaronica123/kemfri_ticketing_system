@@ -1,0 +1,42 @@
+.my_tickets{
+     position: fixed;
+                    top: 0;
+                    right: 0;
+                    bottom: 0;
+                    width: 65%;
+                    z-index: 3;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start; 
+                    
+                    transform: translateX(100%);
+                    transition: transform 300ms ease-in-out;
+                    will-change: transform;
+                    border-top-left-radius:10px;
+                    border-bottom-left-radius:10px;
+                    background:#FFFFFF 90%;
+}
+.my_tickets.open{
+    transform: translateX(0);
+}
+@media (min-width:768px) {
+    .my_tickets{
+     position: fixed;
+                    top: 0;
+                    right: 0;
+                    bottom: 0;
+                    width: 35%;
+                    z-index: 3;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start; 
+                    
+                    transform: translateX(100%);
+                    transition: transform 300ms ease-in-out;
+                    will-change: transform;
+                    border-top-left-radius:10px;
+                    border-bottom-left-radius:10px;
+                    background:#FFFFFF 90%;
+}
+    
+}

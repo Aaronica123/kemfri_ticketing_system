@@ -3,7 +3,7 @@ import Main_Text, { Head_Text, Input_Field } from "../ui/text";
 import { useState } from "react";
 import con, { connect } from "../axios/axios";
 import { useEffect } from "react";
-import {AlertTriangle, CircleX, TriangleExclamationPoint} from "lucide-react";
+import {AlertTriangle, CircleX, EllipsisVertical, TriangleExclamationPoint} from "lucide-react";
 import { CheckCircle } from "lucide-react";
 import { XCircle } from "lucide-react";
 import { Badge } from "@radix-ui/themes";
@@ -20,8 +20,10 @@ import { Child_text3 } from "../../reusable/text";
 import { SquareExclamationPoint,Bell } from "lucide-react";
 import {toast} from "sonner"
 import "./My_tickets.css"
+import Expand_Mytickets from "@/ui/expand-tickets";
 export default function MyTickets(){
-    
+    const [expand,setexpand]=useState(false);
+    const [ch,setch]=useState([]);
     const [final,setfinal]=useState([]);
     const [index,setindex]=useState(1);
     const [total,settotal]=useState("");
@@ -244,6 +246,7 @@ export default function MyTickets(){
             flexDirection:"column",justifyContent:"left",gap:"10px",marginLeft:"25px",
             overflowX:"hidden"
         }}>
+            <Expand_Mytickets click={()=>setexpand(false)} open={expand} children={ch}/>
             {/* <div><Main_Text>{total}</Main_Text></div> */}
             <div style={{display:"flex",flexDirection:"column",gap:"2px",
                 justifyContent:"left",width:"100%",height:"fit-content"
@@ -312,7 +315,9 @@ export default function MyTickets(){
                             <Badge></Badge>
                         </div>
                     </div>
-                        <button style={{display:"flex",width:"100%",border:"solid 1px black",padding:"3px",
+                        <button 
+                        
+                        style={{display:"flex",width:"100%",border:"solid 1px black",padding:"3px",
                             borderRadius:"5px",justifyContent:"center",marginTop:"10px",color:"#FFFFFF",background:"#03103B 90%"}}>
                             <Text>Expand</Text>
                         </button>
@@ -381,7 +386,10 @@ export default function MyTickets(){
                             <Badge color={val[3]=="assigned"?"yellow":val[3]=="pending"?"red":"green"}>{val[3]}</Badge>
                         </div>
                     </div>
-                        <button style={{display:"flex",width:"100%",border:"solid 1px black",padding:"5px",
+                        <button
+                        type="button"
+                        onClick={()=>{setexpand(!expand);setch(val);}}
+                        style={{display:"flex",width:"100%",border:"solid 1px black",padding:"5px",
                             borderRadius:"5px",justifyContent:"center",marginTop:"10px",color:"#FFFFFF",background:"#03103B 90%"}}>
                             <Text>Expand</Text>
                         </button>
@@ -418,6 +426,9 @@ export default function MyTickets(){
                             <Table.Cell >
                                 <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Date Created</Text>
                             </Table.Cell> 
+                             <Table.Cell >
+                                <Text weight={"medium"} style={{color:"#62758D",fontFamily:"Inter"}}>Actions</Text>
+                            </Table.Cell>
                         </Table.Row>
                   
                     <Table.Body >
@@ -426,7 +437,7 @@ export default function MyTickets(){
                         loading?loading?
         Array.from({ length: Math.ceil(400 / 48) }).map((_, rowIndex) => (
         <Table.Row key={rowIndex} style={{ height: 48 }}>
-          {Array.from({ length: 7 }).map((_, i) => {
+          {Array.from({ length: 8 }).map((_, i) => {
             // empty leading cell
          if (i === 0) return <Table.Cell key={i} />;
 
@@ -527,6 +538,62 @@ export default function MyTickets(){
                                 
                                 
                             ))}
+                            <Table.Cell>
+                             <div
+                              onClick={(e) => {
+                                e.stopPropagation();
+                               setexpand(!expand);setch(item);
+                              }}
+                             
+                               className="elip"
+                            
+                            >
+                        
+                              <EllipsisVertical />
+                            
+                              {/* <div
+                                style={{
+                                  position: "absolute",
+                                  top: "100%",
+                                  right: 0,
+                                  display: "flex",
+                                  flexDirection: "row",
+                                  gap: 8,
+                                  padding: "6px 10px",
+                                  background: "#fff",
+                                  border: "1px solid #d0d7e2",
+                                  borderRadius: 8,
+                                  boxShadow: "0 6px 16px rgba(21,44,74,0.12)",
+                                  zIndex: 10,
+                            
+                                  // animation
+                                  opacity: activeRow === index ? 1 : 0,
+                                  transform: activeRow === index ? "translateY(0) scale(1)" : "translateY(-6px) scale(0.96)",
+                                  pointerEvents: activeRow === index ? "auto" : "none",
+                                  transition: "opacity 180ms ease, transform 180ms ease",
+                                }}
+                              >
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setactiveRow(null);        // close the ellipsis menu
+                                rend(item, "reassign");    // open sidebar on Reassign tab
+                              }}
+                            >
+                              User 1
+                            </button>
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setactiveRow(null);        // close the ellipsis menu
+                                rend(item, "view");        // open sidebar on View tab
+                              }}
+                            >
+                              User 2
+                            </button>
+                              </div> */}
+                            </div>
+                            </Table.Cell>
                              </Table.Row>
                              ))}
                         <Table.Row style={{position:"absolute"}}></Table.Row>

@@ -86,10 +86,11 @@ const handle=()=>{
 }
 if(loading){
     return(
-        <div>
-        <Spinner size={"3"}></Spinner>
-        <p>Loading</p>
-        </div>
+  <div class="boot-loading">
+    <div class="boot-spinner"></div>
+    <p>Loading...</p>
+  
+</div>
     )
 }else if(error){
      return(
